@@ -1,0 +1,108 @@
+import inspect
+import json
+from pathlib import Path
+
+import pytest
+
+from receipt_checker.checks import run_checks, status_of
+from receipt_checker.cord import map_label
+from receipt_checker.correction import retry_message
+from receipt_checker.schema import LineItem, Receipt
+
+LABELS = json.loads((Path(__file__).parent / "fixtures/validation_labels.json").read_text())
+
+
+def receipt(prices=(), **amounts):
+    return Receipt(line_items=[LineItem(name="A", line_price=p) for p in prices], **amounts)
+
+
+def outcome(r):
+    return {c.check: c.passed for c in run_checks(r)}
+
+
+def test_line_check():
+    r = Receipt(line_items=[LineItem(name="Tea", quantity=2, unit_price=7000, line_price=15000)])
+    [result] = run_checks(r)
+    assert not result.passed
+    assert result.message == 'For "Tea", 2 x 7,000 is 14,000 but you read the line price as 15,000.'
+
+
+def test_subtotal_check_and_tax_included_layout():
+    assert outcome(receipt([54000], subtotal=59000)) == {"C2": False}
+    assert outcome(receipt([20000], subtotal=18181, tax=1818)) == {"C2": True}
+    assert outcome(receipt([21000], subtotal=18181, tax=1818)) == {"C2": False}
+
+
+def test_total_check_counts_missing_parts_as_zero():
+    assert outcome(receipt(subtotal=65000, tax=6500, service_charge=1950, total=73450)) == {"C3": True}
+    assert outcome(receipt(subtotal=65000, discount=5000, total=60000)) == {"C3": True}
+    assert outcome(receipt(subtotal=65000, total=73450)) == {"C3": False}
+
+
+def test_change_check():
+    assert outcome(receipt(total=45500, cash_paid=50000, change=4500)) == {"C4": True}
+    assert outcome(receipt(total=45500, cash_paid=50000, change=5400)) == {"C4": False}
+
+
+def test_total_check_without_subtotal_only_runs_with_no_breakdown():
+    assert outcome(receipt([20000, 5000], total=25000)) == {"C5": True}
+    assert outcome(receipt([20000, 5000], total=52000)) == {"C5": False}
+    assert outcome(receipt([20000], tax=2000, total=22000)) == {}
+
+
+def test_tolerance_is_two_rupiah():
+    assert outcome(receipt(subtotal=100, total=102)) == {"C3": True}
+    assert outcome(receipt(subtotal=100, total=103)) == {"C3": False}
+
+
+def test_missing_values_mean_the_check_does_not_run():
+    assert outcome(receipt([20000, None], subtotal=20000)) == {}
+    assert outcome(receipt(subtotal=20000)) == {}
+
+
+def test_statuses():
+    good, bad = receipt([5], total=5), receipt([5], total=50)
+    assert status_of(good, run_checks(good)) == "passed"
+    assert status_of(bad, run_checks(bad)) == "failed"
+    assert status_of(Receipt(), []) == "unchecked"
+    assert status_of(None, []) == "unreadable"
+
+
+def test_retry_message_uses_plain_words():
+    message = retry_message(run_checks(receipt([54000], subtotal=59000)))
+    assert "- The line items add up to 54,000 but you read the subtotal as 59,000." in message
+    assert retry_message(run_checks(receipt([5], total=5))) is None
+
+
+def test_retry_message_can_only_see_check_results():
+    assert list(inspect.signature(retry_message).parameters) == ["results"]
+
+
+def test_correct_labels_fail_exactly_the_receipts_in_the_spec():
+    failed, not_run = [], []
+    for receipt_id, gt in LABELS.items():
+        r = map_label(gt).receipt
+        status = status_of(r, run_checks(r))
+        number = int(receipt_id.split("_")[1])
+        if status == "failed":
+            failed.append(number)
+        elif status == "unchecked":
+            not_run.append(number)
+    assert failed == [8, 33, 55, 61, 77, 94, 95]
+    assert not_run == []
+
+
+def test_every_validation_amount_is_mapped_or_marked_unscorable():
+    unscorable = {k: set(map_label(gt).unscorable) for k, gt in LABELS.items()}
+    assert {k: v for k, v in unscorable.items() if v} == {"validation_0029": {"discount"}}
+
+
+@pytest.mark.parametrize("key", ["cnt", "unitprice", "price"])
+def test_every_validation_line_number_is_read(key):
+    for gt in LABELS.values():
+        menu = gt["menu"] if isinstance(gt["menu"], list) else [gt["menu"]]
+        for entry in menu:
+            if key in entry:
+                item = map_label({"menu": entry}).receipt.line_items[0]
+                field = {"cnt": "quantity", "unitprice": "unit_price", "price": "line_price"}[key]
+                assert getattr(item, field) is not None, entry
