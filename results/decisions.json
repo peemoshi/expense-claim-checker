@@ -1,0 +1,251 @@
+{
+ "C001": {
+  "amount_differs": "Claimed 176,000 but the receipt total reads 356,000.",
+  "over_limit": "356,000 is over the limit of 250,000."
+ },
+ "C002": {
+  "failed_checks": "For \"Ash Chick Sambal Matah\", 5 x 75,000 is 375,000 but you read the line price as 75,000. For \"Jamur Goreng\", 2 x 10,000 is 20,000 but you read the line price as 10,000."
+ },
+ "C003": {
+  "failed_checks": "For \"REAL HONEY PANCAKE BREAD\", 2 x 20,000 is 40,000 but you read the line price as 20,000. For \"JUSTARD BRIOCHE\", 4 x 36,000 is 144,000 but you read the line price as 36,000."
+ },
+ "C004": {
+  "failed_checks": "Subtotal 198,000 plus tax 200,200 is 398,200 but you read the total as 220,000.",
+  "amount_differs": "Claimed 198,000 but the receipt total reads 220,000."
+ },
+ "C005": {},
+ "C006": {
+  "failed_checks": "Subtotal 80,000 is 80,000 but you read the total as 40,000."
+ },
+ "C007": {},
+ "C008": {
+  "failed_checks": "The line items add up to 117,600 but you read the subtotal as 56,000.",
+  "possible_typo": "Claimed 616,000 but the receipt total reads 61,600.",
+  "over_limit": "616,000 is over the limit of 250,000."
+ },
+ "C009": {
+  "failed_checks": "Subtotal 85,500 plus tax 10,260 minus discount 85,500 is 10,260 but you read the total as 113,886."
+ },
+ "C010": {},
+ "C011": {
+  "possible_typo": "Claimed 440,000 but the receipt total reads 40,000.",
+  "over_limit": "440,000 is over the limit of 250,000."
+ },
+ "C012": {
+  "possible_typo": "Claimed 770,000 but the receipt total reads 70,000.",
+  "over_limit": "770,000 is over the limit of 250,000."
+ },
+ "C013": {
+  "failed_checks": "The line items add up to 155,000 but you read the subtotal as 55,000."
+ },
+ "C014": {
+  "amount_differs": "Claimed 11,000 but the receipt total reads 9,500."
+ },
+ "C015": {},
+ "C016": {},
+ "C017": {
+  "failed_checks": "Cash 0 minus total 75,000 is -75,000 but you read the change as 0."
+ },
+ "C018": {},
+ "C019": {
+  "over_limit": "250,690 is over the limit of 250,000."
+ },
+ "C020": {
+  "failed_checks": "The line items add up to 155,000 but you read the subtotal as 55,000.",
+  "duplicate": "Same photo as claim C013."
+ },
+ "C021": {},
+ "C022": {
+  "amount_differs": "Claimed 12,500 but the receipt total reads 11,000."
+ },
+ "C023": {
+  "failed_checks": "For \"Cheese Tart\", 6 x 16,500 is 99,000 but you read the line price as 165,000. Subtotal 165,000 plus tax 15,000 is 180,000 but you read the total as 165,000."
+ },
+ "C024": {
+  "failed_checks": "Cash 0 minus total 75,000 is -75,000 but you read the change as 0.",
+  "duplicate": "Same photo as claim C017."
+ },
+ "C025": {},
+ "C026": {
+  "failed_checks": "For \"Cheese Tart\", 6 x 16,500 is 99,000 but you read the line price as 165,000. Subtotal 165,000 plus tax 15,000 is 180,000 but you read the total as 165,000.",
+  "duplicate": "Same photo as claim C023."
+ },
+ "C027": {},
+ "C028": {
+  "non_reimbursable": "\"6001-Plastic Bag Small\" can't be claimed (carrier bags)."
+ },
+ "C029": {
+  "amount_differs": "Claimed 28,500 but the receipt total reads 81,000."
+ },
+ "C030": {},
+ "C031": {},
+ "C032": {},
+ "C033": {
+  "failed_checks": "For \"SHOPPING BAG\", 1 x 880 is 880 but you read the line price as 0.",
+  "non_reimbursable": "\"SHOPPING BAG\" can't be claimed (carrier bags)."
+ },
+ "C034": {
+  "duplicate": "Same photo as claim C021."
+ },
+ "C035": {},
+ "C036": {
+  "failed_checks": "For \"TWIST DONUT\", 2 x 18,000 is 36,000 but you read the line price as 18,000."
+ },
+ "C037": {},
+ "C038": {
+  "failed_checks": "For \"-TICKET CP\", 2 x 60,000 is 120,000 but you read the line price as 60,000. Subtotal 60,000 plus tax 5,455 minus discount 60,000 is 5,455 but you read the total as 60,000.",
+  "possible_typo": "Claimed 600,000 but the receipt total reads 60,000.",
+  "over_limit": "600,000 is over the limit of 250,000."
+ },
+ "C039": {},
+ "C040": {
+  "amount_differs": "Claimed 194,500 but the receipt total reads 156,000."
+ },
+ "C041": {
+  "failed_checks": "Subtotal 22,728 plus service 2,272 minus discount 25,000 is 0 but you read the total as 25,000."
+ },
+ "C042": {
+  "non_reimbursable": "\"6001-Plastic Bag Small\" can't be claimed (carrier bags)."
+ },
+ "C043": {},
+ "C044": {},
+ "C045": {
+  "failed_checks": "The line items add up to 129,000 but you read the subtotal as 91,000.",
+  "non_reimbursable": "\"Plastik Amook\" can't be claimed (carrier bags)."
+ },
+ "C046": {
+  "failed_checks": "The line items add up to 1,084,490 but you read the subtotal as 616,490. Subtotal 616,490 plus tax 61,849 is 678,339 but you read the total as 680,500.",
+  "over_limit": "680,500 is over the limit of 250,000."
+ },
+ "C047": {
+  "duplicate": "Same photo as claim C043."
+ },
+ "C048": {},
+ "C049": {},
+ "C050": {},
+ "C051": {
+  "failed_checks": "Subtotal 316,017 plus service 49,982 is 365,999 but you read the total as 365,000.",
+  "over_limit": "365,000 is over the limit of 250,000."
+ },
+ "C052": {},
+ "C053": {},
+ "C054": {},
+ "C055": {
+  "failed_checks": "Subtotal 28,636 plus tax 2,864 minus discount 2,864 is 28,636 but you read the total as 31,500."
+ },
+ "C056": {},
+ "C057": {},
+ "C058": {
+  "over_limit": "385,000 is over the limit of 250,000."
+ },
+ "C059": {
+  "duplicate": "Same photo as claim C048."
+ },
+ "C060": {
+  "failed_checks": "Subtotal 238,000 plus tax 25,585 plus service 17,050 minus discount 100,000 is 180,635 but you read the total as 281,435. Cash 200,000 minus total 281,435 is -81,435 but you read the change as 18,565.",
+  "over_limit": "281,435 is over the limit of 250,000."
+ },
+ "C061": {
+  "non_reimbursable": "\"Plastic Bag Medium\" can't be claimed (carrier bags)."
+ },
+ "C062": {
+  "possible_typo": "Claimed 617,999 but the receipt total reads 61,799.",
+  "over_limit": "617,999 is over the limit of 250,000."
+ },
+ "C063": {
+  "non_reimbursable": "\"PLASTIK 25\" can't be claimed (carrier bags)."
+ },
+ "C064": {},
+ "C065": {
+  "over_limit": "282,000 is over the limit of 250,000."
+ },
+ "C066": {
+  "failed_checks": "The line items add up to 279,500 but you read the subtotal as 179,500."
+ },
+ "C067": {},
+ "C068": {
+  "duplicate": "Same photo as claim C050."
+ },
+ "C069": {
+  "failed_checks": "The line items add up to 563,000 but you read the subtotal as 369,000.",
+  "over_limit": "426,195 is over the limit of 250,000."
+ },
+ "C070": {},
+ "C071": {
+  "amount_differs": "Claimed 63,500 but the receipt total reads 47,000."
+ },
+ "C072": {
+  "failed_checks": "The line items add up to 16,500 but you read the subtotal as 15,000. Subtotal 15,000 is 15,000 but you read the total as 16,500."
+ },
+ "C073": {
+  "amount_differs": "Claimed 58,000 but the receipt total reads 40,000."
+ },
+ "C074": {
+  "duplicate": "Same photo as claim C070."
+ },
+ "C075": {
+  "over_limit": "1,565,938 is over the limit of 250,000."
+ },
+ "C076": {
+  "failed_checks": "The line items add up to 468,400 but you read the subtotal as 325,600. Subtotal 325,600 plus tax 34,351 plus service 17,908 is 377,859 but you read the total as 377,059.",
+  "possible_typo": "Claimed 377,859 but the receipt total reads 377,059.",
+  "over_limit": "377,859 is over the limit of 250,000."
+ },
+ "C077": {
+  "failed_checks": "For \"TALAM UNGU\", 1 x 3,500 is 3,500 but you read the line price as 6,500. For \"AREM - AREM\", 1 x 3,000 is 3,000 but you read the line price as 8,000. The line items add up to 37,500 but you read the subtotal as 44,500. Subtotal 44,500 minus discount 2,600 is 41,900 but you read the total as 44,500.",
+  "possible_typo": "Claimed 24,500 but the receipt total reads 44,500.",
+  "non_reimbursable": "\"PLASTIK KECIL\" can't be claimed (carrier bags)."
+ },
+ "C078": {},
+ "C079": {},
+ "C080": {},
+ "C081": {
+  "over_limit": "330,264 is over the limit of 250,000."
+ },
+ "C082": {
+  "non_reimbursable": "\"6001-Plastic Bag Small\" can't be claimed (carrier bags)."
+ },
+ "C083": {},
+ "C084": {},
+ "C085": {
+  "failed_checks": "For \"TWIST DONUT\", 6 x 54,000 is 324,000 but you read the line price as 54,000."
+ },
+ "C086": {},
+ "C087": {},
+ "C088": {
+  "failed_checks": "Cash 100,000 minus total 19,500 is 80,500 but you read the change as 60,500."
+ },
+ "C089": {},
+ "C090": {},
+ "C091": {},
+ "C092": {},
+ "C093": {
+  "failed_checks": "For \"(TA) NASI ORG TERI MEDAN\", 4 x 165,460 is 661,840 but you read the line price as 165,460. For \"(TA) NASI GORENG\", 2 x 55,456 is 110,912 but you read the line price as 55,456. Subtotal 303,646 plus tax 30,365 is 334,011 but you read the total as 334,000.",
+  "over_limit": "334,000 is over the limit of 250,000."
+ },
+ "C094": {
+  "failed_checks": "Subtotal 276,000 minus discount 19,400 is 256,600 but you read the total as 174,600. Cash 200,000 minus total 174,600 is 25,400 but you read the change as 28,400."
+ },
+ "C095": {
+  "failed_checks": "For \"Disc -100%(ITM06)\", 1 x 67,000 is 67,000 but you read the line price as -67,000. Subtotal 117,500 plus tax 11,070 minus discount 67,000 is 61,570 but you read the total as 148,127."
+ },
+ "C096": {},
+ "C097": {
+  "failed_checks": "For \"Mineral Water\", 2 x 18,000 is 36,000 but you read the line price as 18,000.",
+  "possible_typo": "Claimed 1,223,585 but the receipt total reads 123,585.",
+  "over_limit": "1,223,585 is over the limit of 250,000."
+ },
+ "C098": {},
+ "C099": {
+  "failed_checks": "The line items add up to 622,194 but you read the subtotal as 561,800. Subtotal 561,800 plus service 42,135 is 603,935 but you read the total as 664,329.",
+  "over_limit": "664,329 is over the limit of 250,000."
+ },
+ "C100": {
+  "non_reimbursable": "\"PLASTIC BAG RED CENTRAL SI\" can't be claimed (carrier bags)."
+ },
+ "C101": {},
+ "C102": {},
+ "C103": {
+  "failed_checks": "Subtotal 46,636 plus tax 4,664 minus discount 46,636 is 4,664 but you read the total as 51,300."
+ }
+}

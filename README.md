@@ -1,14 +1,153 @@
 # Expense claim checker
 
-Reads receipt photos with an open vision-language model, finds reading mistakes with arithmetic, and approves or flags employee expense claims.
+Reads receipt photos with an open vision-language model, looks for reading mistakes with arithmetic, and approves or flags employee expense claims.
 
-**Status: the model has not been run yet, so there are no results.** The code around it is built and tested.
+The model is Qwen3-VL-4B-Instruct on a free Colab T4 GPU. It was run once on the 100 test receipts of CORD v2, with one prompt and rules fixed beforehand. The claims are synthetic, with known problems planted in them.
+
+## What I found
+
+- **The model read the total correctly on 90 of 100 receipts.** Where the label has a total, it was right on 90 of 95.
+- **Asking it to try again didn't help.** 32 receipts failed a check and got one retry. In 29 the model repeated its first answer word for word. No amount was fixed, and time per receipt rose from 13.6 to 19.1 seconds.
+- **No bad claim was approved.** All 41 claims with a problem were flagged, and 43 of 103 claims were approved automatically.
+- **The cost is extra manual work.** 19 honest claims were flagged, 14 of them only because of reading errors.
+- **The arithmetic checks added review work but caught no bad claims by themselves.** They were the only reason for 17 flags, and all 17 claims were honest. Comparing the claimed amount with the receipt did more.
+
+## How it works
+
+1. The model turns a photo into JSON: line items, subtotal, tax, service, discount, total, cash and change.
+2. Five checks test whether the numbers add up. Nothing is ever corrected automatically.
+3. If a check fails, the model gets one retry with the photo, its answer and the failed check in plain words.
+4. The claim checker compares the claim with the reading, the company policy and earlier photos. It approves or flags, with reasons.
+
+[SPEC.md](SPEC.md) explains every check and metric.
 
 ## Results
 
 <!-- results:start -->
-No results yet.
+Test split, 100 receipts, one run. Brackets show the count and the 95% Wilson interval.
+
+**Extraction**
+
+| Metric | First answer | With self-correction |
+| --- | --- | --- |
+| Total accuracy | 90.0% (90/100; 83%–94%) | 90.0% (90/100; 83%–94%) |
+| All 7 amounts | 88.1% (612/695; 85%–90%) | 88.1% (612/695; 85%–90%) |
+| All 7 amounts, labelled values only | 92.3% (313/339; 89%–95%) | 92.3% (313/339; 89%–95%) |
+| Line-item precision | 81.6% (231/283; 77%–86%) | 81.6% (231/283; 77%–86%) |
+| Line-item recall | 90.9% (231/254; 87%–94%) | 90.9% (231/254; 87%–94%) |
+| Hallucination rate | 16.0% (57/356; 13%–20%) | 16.0% (57/356; 13%–20%) |
+| Seconds per receipt | 13.6 | 19.1 |
+| Receipts failing a check | 32 | 31 |
+| Unreadable answers | 0 | 0 |
+| Wrong totals caught by the checks | 40.0% (4/10; 17%–69%) | 30.0% (3/10; 11%–60%) |
+| Failed receipts whose amounts were all right | 28.1% (9/32; 16%–45%) | 29.0% (9/31; 16%–47%) |
+
+**Accuracy per amount, with self-correction**
+
+| Amount | All receipts | Labelled values only |
+| --- | --- | --- |
+| Subtotal | 61.0% (61/100; 51%–70%) | 93.8% (61/65; 85%–98%) |
+| Tax | 90.7% (88/97; 83%–95%) | 85.0% (34/40; 71%–93%) |
+| Service charge | 92.0% (92/100; 85%–96%) | 58.3% (7/12; 32%–81%) |
+| Discount | 90.0% (90/100; 83%–94%) | 100.0% (6/6; 61%–100%) |
+| Total | 90.0% (90/100; 83%–94%) | 94.7% (90/95; 88%–98%) |
+| Cash paid | 96.9% (95/98; 91%–99%) | 95.4% (62/65; 87%–98%) |
+| Change | 96.0% (96/100; 90%–98%) | 94.6% (53/56; 85%–98%) |
+
+**What the retry changed** (counts of amounts, unless it says receipts or retries)
+
+|  | Count |
+| --- | --- |
+| Retried | 32 |
+| Fixed | 0 |
+| Broken | 0 |
+| Wrong to other wrong | 4 |
+| Still failing | 31 |
+| Totals fixed | 0 |
+| Totals broken | 0 |
+| Unreadable retries | 0 |
+
+**Expense claims**
+
+|  | Result |
+| --- | --- |
+| Claims | 103 |
+| Claims with a problem | 41 |
+| Flagged | 60 |
+| Precision of flags | 68.3% (41/60; 56%–79%) |
+| Recall of problems | 100.0% (41/41; 91%–100%) |
+| Approved automatically | 41.7% (43/103; 33%–51%) |
+| Wrong approvals | 0 |
+| Wrong approvals caused by reading errors | 0 |
+| Honest claims flagged | 19 |
+| Honest claims flagged only because of reading errors | 14 |
+| Honest claims flagged even with perfect reading | 5 |
+| Claims whose total was misread | 5 |
+| Of those, flagged | 5 |
+
+**Claims by problem**
+
+| Problem | Claims | Flagged | Flagged for this reason | Flags for this reason that were right |
+| --- | --- | --- | --- | --- |
+| Amount mismatch | 6 | 6 | 6 | 6 of 8 |
+| Typo | 6 | 6 | 6 | 6 of 8 |
+| Duplicate | 4 | 4 | 4 | 8 of 8 |
+| Duplicate cropped | 4 | 4 | 4 | 8 of 8 |
+| Over limit | 18 | 18 | 18 | 18 of 19 |
+| Non reimbursable | 9 | 9 | 9 | 9 of 9 |
 <!-- results:end -->
+
+A few notes on reading these tables:
+
+- "Failed receipts whose amounts were all right" covers the 7 amounts only. The mistake on those receipts is often in a line item.
+- "Broken" counts right values that became wrong. The retry did change 4 values that were already wrong into other wrong values.
+- Both duplicate rows share one flag reason, so the last column is the same for both.
+- More claims have a problem (40%) than the 30% I planned, because more test receipts break the policy than on the validation split.
+
+## Three failures
+
+The page `report/index.html` shows the five worst readings and the five worst claim decisions beside their photos.
+
+### 1. The model rebuilt the receipt instead of reading it (`test_0019`)
+
+<img src="report/images/test_0019.jpg" width="300" alt="Faded receipt with a printed amount due of 176000">
+
+The receipt prints 4 burgers for 60,000 in total. The model took 60,000 as the price of one, wrote 240,000 for the line, and then changed the subtotal to 340,000 and the total to 356,000 to match. The printed total is 176,000.
+
+**Cause:** the photo is faint, and the model calculated values although the prompt forbids it. Its numbers agree with each other, so every check passed. The claim was still flagged, because the claimed 176,000 didn't match.
+
+### 2. Unfamiliar abbreviations (`test_0091`)
+
+<img src="report/images/test_0091.jpg" width="300" alt="Small receipt using the abbreviations TL and CG">
+
+This receipt uses "TL" for total and "CG" for change. The model read "TL 21,000" as a third item, the 30,000 cash as tax and the 9,000 change as a service charge. It then added them up to a total of 81,000 that isn't printed anywhere.
+
+**Cause:** it didn't recognise the short labels and forced the numbers into the fields it knew. Again the result adds up, so the checks passed.
+
+### 3. The retry hid a mistake (`test_0076`)
+
+<img src="report/images/test_0076.jpg" width="300" alt="Receipt with five printed lines and cash of 110000">
+
+The model listed one 6,000 item too many, so its lines came to 116,000 instead of the printed 110,000. The check caught that. On the retry the model kept the extra item and changed the subtotal and total to 116,000.
+
+**Cause:** it made the sums agree instead of looking again, although the message told it not to. The receipt then passed, so the retry removed a correct warning. This was the only receipt that went from failing to passing.
+
+## What the errors have in common
+
+- **Unit price and line price get mixed up.** Many receipts print a quantity and only the line price. On 8 receipts the model multiplied that price by the quantity again, and on 7 others it copied it into the unit price. This explains 14 of the 31 receipts that still fail a check.
+- **Empty fields get filled.** The model gave a value for 57 of 356 unlabelled amounts. 35 of those are subtotals, and 31 of them simply repeat the total. In the three I checked by eye, no subtotal was printed.
+- **Some "errors" are the label's fault.** `test_0037` clearly prints a total of 20,000 that CORD doesn't label, so a correct reading counts as wrong. Correct labels also fail the checks on 10 of the 100 test receipts.
+
+`results/label_disagreements.csv` lists every case where the model passes the checks but disagrees with the label. Many are the model's own mistakes, so each needs checking by eye. No labels were changed.
+
+## Limitations
+
+- **Small sample.** With 100 receipts and 4 to 18 claims per problem type, the intervals are wide.
+- **Zero wrong approvals looks better than it is.** Honest claims are built from the receipt's true total, so a misread total nearly always disagrees with the claim and gets flagged. Real fraud is less tidy.
+- **The checks find numbers that disagree, not numbers that are wrong.** They caught 4 of 10 wrong totals on the first answer, and 3 after the retry.
+- **One model, one prompt, one run.** I can't say how much of this is due to the prompt.
+- **Cropped duplicates are matched by image only.** The model didn't read the cropped photos. Crops were 2–4% per edge, and a new photo of the same receipt would probably be missed.
+- **The test split wasn't locked in code.** The prompt, checks and policy were fixed before the run and not changed after it.
 
 ## How to run it
 
@@ -40,6 +179,8 @@ This writes the tables above, `results/evaluation.json`, the list of possible la
 
 ## Next steps
 
+- Fix the unit price confusion in the prompt, for example with a rule for receipts that print only a line price. Test it on the validation split.
+- Change the retry. Ask for the doubtful numbers again without showing the previous answer, so the model can't just repeat it.
 - Compare four prompts: basic, strict, read-first and one with a worked example.
 - Add Gemini as a stronger comparison model.
 - Try Qwen3-VL-8B in 4-bit.

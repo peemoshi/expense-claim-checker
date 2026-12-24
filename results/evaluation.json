@@ -1,0 +1,431 @@
+{
+ "run": {
+  "split": "test",
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "prompt_version": "v2_strict",
+  "prompt_hash": "388b548124fb0c65b0160245b1c8bf45f77ab8d01f0e4e74272e96a0af865d6d",
+  "settings": {
+   "max_new_tokens": 3072,
+   "max_image_tokens": 2048,
+   "do_sample": false,
+   "dtype": "float16",
+   "transformers": "5.27.1"
+  }
+ },
+ "extraction": {
+  "receipts": 100,
+  "without_correction": {
+   "field_accuracy": {
+    "subtotal": {
+     "k": 61,
+     "n": 100,
+     "share": 0.61,
+     "low": 0.5120301696819712,
+     "high": 0.6998312605888496
+    },
+    "tax": {
+     "k": 88,
+     "n": 97,
+     "share": 0.9072164948453608,
+     "low": 0.8329911625163829,
+     "high": 0.9504167817597272
+    },
+    "service_charge": {
+     "k": 92,
+     "n": 100,
+     "share": 0.92,
+     "low": 0.8500189223072278,
+     "high": 0.9589065387268155
+    },
+    "discount": {
+     "k": 90,
+     "n": 100,
+     "share": 0.9,
+     "low": 0.8256343377898756,
+     "high": 0.9447708631949274
+    },
+    "total": {
+     "k": 90,
+     "n": 100,
+     "share": 0.9,
+     "low": 0.8256343377898756,
+     "high": 0.9447708631949274
+    },
+    "cash_paid": {
+     "k": 95,
+     "n": 98,
+     "share": 0.9693877551020408,
+     "low": 0.9138297976962488,
+     "high": 0.989535108998902
+    },
+    "change": {
+     "k": 96,
+     "n": 100,
+     "share": 0.96,
+     "low": 0.9016292850152788,
+     "high": 0.9843366961172447
+    }
+   },
+   "field_accuracy_labelled_only": {
+    "subtotal": {
+     "k": 61,
+     "n": 65,
+     "share": 0.9384615384615385,
+     "low": 0.8521784804478109,
+     "high": 0.9758109452017188
+    },
+    "tax": {
+     "k": 34,
+     "n": 40,
+     "share": 0.85,
+     "low": 0.7092767550401498,
+     "high": 0.9293881232389256
+    },
+    "service_charge": {
+     "k": 7,
+     "n": 12,
+     "share": 0.5833333333333334,
+     "low": 0.31951131084242423,
+     "high": 0.8067396875653928
+    },
+    "discount": {
+     "k": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.6096657083436265,
+     "high": 1.0
+    },
+    "total": {
+     "k": 90,
+     "n": 95,
+     "share": 0.9473684210526315,
+     "low": 0.882651138158741,
+     "high": 0.9773118870944684
+    },
+    "cash_paid": {
+     "k": 62,
+     "n": 65,
+     "share": 0.9538461538461539,
+     "low": 0.8728615264890243,
+     "high": 0.984180159709612
+    },
+    "change": {
+     "k": 53,
+     "n": 56,
+     "share": 0.9464285714285714,
+     "low": 0.8539269083224867,
+     "high": 0.9816142187610302
+    }
+   },
+   "all_fields": {
+    "k": 612,
+    "n": 695,
+    "share": 0.8805755395683453,
+    "low": 0.8543497117884474,
+    "high": 0.902617398959135
+   },
+   "all_fields_labelled_only": {
+    "k": 313,
+    "n": 339,
+    "share": 0.9233038348082596,
+    "low": 0.8899959903320777,
+    "high": 0.9471256370711288
+   },
+   "item_precision": {
+    "k": 231,
+    "n": 283,
+    "share": 0.8162544169611308,
+    "low": 0.7670017950756498,
+    "high": 0.8570363084053252
+   },
+   "item_recall": {
+    "k": 231,
+    "n": 254,
+    "share": 0.9094488188976378,
+    "low": 0.8677940122008408,
+    "high": 0.9389032540280097
+   },
+   "hallucination": {
+    "k": 57,
+    "n": 356,
+    "share": 0.1601123595505618,
+    "low": 0.12567825410672998,
+    "high": 0.20180335195292468
+   },
+   "seconds_per_receipt": 13.595600000000001,
+   "unreadable": 0,
+   "unchecked": 0,
+   "failed_checks": 32,
+   "failed_checks_but_amounts_right": {
+    "k": 9,
+    "n": 32,
+    "share": 0.28125,
+    "low": 0.15564580423200683,
+    "high": 0.45374509566504084
+   },
+   "wrong_totals_caught": {
+    "k": 4,
+    "n": 10,
+    "share": 0.4,
+    "low": 0.1681803285264069,
+    "high": 0.6873262320788047
+   }
+  },
+  "with_correction": {
+   "field_accuracy": {
+    "subtotal": {
+     "k": 61,
+     "n": 100,
+     "share": 0.61,
+     "low": 0.5120301696819712,
+     "high": 0.6998312605888496
+    },
+    "tax": {
+     "k": 88,
+     "n": 97,
+     "share": 0.9072164948453608,
+     "low": 0.8329911625163829,
+     "high": 0.9504167817597272
+    },
+    "service_charge": {
+     "k": 92,
+     "n": 100,
+     "share": 0.92,
+     "low": 0.8500189223072278,
+     "high": 0.9589065387268155
+    },
+    "discount": {
+     "k": 90,
+     "n": 100,
+     "share": 0.9,
+     "low": 0.8256343377898756,
+     "high": 0.9447708631949274
+    },
+    "total": {
+     "k": 90,
+     "n": 100,
+     "share": 0.9,
+     "low": 0.8256343377898756,
+     "high": 0.9447708631949274
+    },
+    "cash_paid": {
+     "k": 95,
+     "n": 98,
+     "share": 0.9693877551020408,
+     "low": 0.9138297976962488,
+     "high": 0.989535108998902
+    },
+    "change": {
+     "k": 96,
+     "n": 100,
+     "share": 0.96,
+     "low": 0.9016292850152788,
+     "high": 0.9843366961172447
+    }
+   },
+   "field_accuracy_labelled_only": {
+    "subtotal": {
+     "k": 61,
+     "n": 65,
+     "share": 0.9384615384615385,
+     "low": 0.8521784804478109,
+     "high": 0.9758109452017188
+    },
+    "tax": {
+     "k": 34,
+     "n": 40,
+     "share": 0.85,
+     "low": 0.7092767550401498,
+     "high": 0.9293881232389256
+    },
+    "service_charge": {
+     "k": 7,
+     "n": 12,
+     "share": 0.5833333333333334,
+     "low": 0.31951131084242423,
+     "high": 0.8067396875653928
+    },
+    "discount": {
+     "k": 6,
+     "n": 6,
+     "share": 1.0,
+     "low": 0.6096657083436265,
+     "high": 1.0
+    },
+    "total": {
+     "k": 90,
+     "n": 95,
+     "share": 0.9473684210526315,
+     "low": 0.882651138158741,
+     "high": 0.9773118870944684
+    },
+    "cash_paid": {
+     "k": 62,
+     "n": 65,
+     "share": 0.9538461538461539,
+     "low": 0.8728615264890243,
+     "high": 0.984180159709612
+    },
+    "change": {
+     "k": 53,
+     "n": 56,
+     "share": 0.9464285714285714,
+     "low": 0.8539269083224867,
+     "high": 0.9816142187610302
+    }
+   },
+   "all_fields": {
+    "k": 612,
+    "n": 695,
+    "share": 0.8805755395683453,
+    "low": 0.8543497117884474,
+    "high": 0.902617398959135
+   },
+   "all_fields_labelled_only": {
+    "k": 313,
+    "n": 339,
+    "share": 0.9233038348082596,
+    "low": 0.8899959903320777,
+    "high": 0.9471256370711288
+   },
+   "item_precision": {
+    "k": 231,
+    "n": 283,
+    "share": 0.8162544169611308,
+    "low": 0.7670017950756498,
+    "high": 0.8570363084053252
+   },
+   "item_recall": {
+    "k": 231,
+    "n": 254,
+    "share": 0.9094488188976378,
+    "low": 0.8677940122008408,
+    "high": 0.9389032540280097
+   },
+   "hallucination": {
+    "k": 57,
+    "n": 356,
+    "share": 0.1601123595505618,
+    "low": 0.12567825410672998,
+    "high": 0.20180335195292468
+   },
+   "seconds_per_receipt": 19.106099999999998,
+   "unreadable": 0,
+   "unchecked": 0,
+   "failed_checks": 31,
+   "failed_checks_but_amounts_right": {
+    "k": 9,
+    "n": 31,
+    "share": 0.2903225806451613,
+    "low": 0.16095800079274927,
+    "high": 0.4659232947267443
+   },
+   "wrong_totals_caught": {
+    "k": 3,
+    "n": 10,
+    "share": 0.3,
+    "low": 0.10779126655639398,
+    "high": 0.6032218546540291
+   }
+  },
+  "self_correction": {
+   "retried": 32,
+   "fixed": 0,
+   "broken": 0,
+   "wrong_to_other_wrong": 4,
+   "still_failing": 31,
+   "totals_fixed": 0,
+   "totals_broken": 0,
+   "unreadable_retries": 0
+  }
+ },
+ "claims": {
+  "claims": 103,
+  "with_a_problem": 41,
+  "flagged": 60,
+  "flagged_and_bad": 41,
+  "precision": {
+   "k": 41,
+   "n": 60,
+   "share": 0.6833333333333333,
+   "low": 0.5576623287169538,
+   "high": 0.7869413251704964
+  },
+  "recall": {
+   "k": 41,
+   "n": 41,
+   "share": 1.0,
+   "low": 0.9143324285798755,
+   "high": 1.0
+  },
+  "approved": {
+   "k": 43,
+   "n": 103,
+   "share": 0.4174757281553398,
+   "low": 0.3268873634005417,
+   "high": 0.5139983734847295
+  },
+  "by_problem": {
+   "amount_mismatch": {
+    "claims": 6,
+    "flagged": 6,
+    "flagged_for_this_reason": 6
+   },
+   "typo": {
+    "claims": 6,
+    "flagged": 6,
+    "flagged_for_this_reason": 6
+   },
+   "duplicate": {
+    "claims": 4,
+    "flagged": 4,
+    "flagged_for_this_reason": 4
+   },
+   "duplicate_cropped": {
+    "claims": 4,
+    "flagged": 4,
+    "flagged_for_this_reason": 4
+   },
+   "over_limit": {
+    "claims": 18,
+    "flagged": 18,
+    "flagged_for_this_reason": 18
+   },
+   "non_reimbursable": {
+    "claims": 9,
+    "flagged": 9,
+    "flagged_for_this_reason": 9
+   }
+  },
+  "by_reason": {
+   "amount_differs": {
+    "flags": 8,
+    "right": 6
+   },
+   "possible_typo": {
+    "flags": 8,
+    "right": 6
+   },
+   "duplicate": {
+    "flags": 8,
+    "right": 8
+   },
+   "over_limit": {
+    "flags": 19,
+    "right": 18
+   },
+   "non_reimbursable": {
+    "flags": 9,
+    "right": 9
+   }
+  },
+  "wrong_approvals": 0,
+  "wrong_approvals_from_reading_errors": 0,
+  "honest_flagged": 19,
+  "honest_flagged_from_reading_errors": 14,
+  "honest_flagged_with_perfect_reading": 5,
+  "misread_totals": 5,
+  "misread_totals_flagged": 5
+ }
+}
