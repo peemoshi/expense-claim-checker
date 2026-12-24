@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from .checks import TOTAL_CHECKS, CheckResult, Receipt, check_answer, parse_answer, retry_message
+from .checks import TOTAL_CHECKS, CheckResult, Receipt, check_answer, fresh_note, parse_answer, retry_message
 
 
 class ResultsError(RuntimeError):
@@ -36,7 +36,8 @@ class Row(BaseModel):
     settings: dict
     created_at: str
     first: Attempt
-    retry: Retry | None
+    retry: Retry | None  # sees its previous answer
+    fresh_retry: Retry | None = None  # starts again without seeing it
 
     def setup(self) -> tuple:
         return (self.split, self.model, self.model_revision, self.prompt_hash, str(self.settings))
@@ -61,11 +62,17 @@ class Reading:
 
 def verify(row: Row) -> None:
     """Run the checks again here. A difference means Colab used other code."""
-    for attempt in filter(None, (row.first, row.retry)):
+    for attempt in filter(None, (row.first, row.retry, row.fresh_retry)):
         if check_answer(attempt.raw_text) != attempt.checks:
             raise ResultsError(f"{row.receipt_id}: Colab's check results differ from this repo's.")
     if retry_message(row.first.checks) != (row.retry.message if row.retry else None):
         raise ResultsError(f"{row.receipt_id}: Colab's retry message differs from this repo's.")
+
+
+def _verify_fresh(row: Row) -> None:
+    expected = fresh_note(row.first.checks) if "fresh" in row.settings.get("retries", []) else None
+    if expected != (row.fresh_retry.message if row.fresh_retry else None):
+        raise ResultsError(f"{row.receipt_id}: Colab's fresh retry message differs from this repo's.")
 
 
 def load_rows(path: Path, expected_ids: set[str], prompt: str) -> dict[str, Row]:
@@ -84,6 +91,7 @@ def load_rows(path: Path, expected_ids: set[str], prompt: str) -> dict[str, Row]
         raise ResultsError(f"{path} was made with a different prompt than the one in this repo.")
     for row in rows:
         verify(row)
+        _verify_fresh(row)
     return {row.receipt_id: row for row in sorted(rows, key=lambda row: row.receipt_id)}
 
 
@@ -97,3 +105,15 @@ def reading(row: Row, self_correction: bool = True) -> Reading:
     if second is None:
         return Reading(first.receipt, first.checks, seconds)
     return Reading(second, row.retry.checks, seconds)
+
+
+def fresh_reading(row: Row) -> Reading:
+    """The fresh retry counts only if it passes the checks. Otherwise the first answer stays, and stays flagged."""
+    first = reading(row, self_correction=False)
+    if row.fresh_retry is None:
+        return first
+    seconds = row.first.seconds + row.fresh_retry.seconds
+    second = Reading(parse_answer(row.fresh_retry.raw_text), row.fresh_retry.checks, seconds)
+    if second.receipt is not None and second.checks and not second.failed:
+        return second
+    return Reading(first.receipt, first.checks, seconds)

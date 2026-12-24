@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from receipt_checker.checks import LineItem, Receipt, parse_answer, retry_message, run_checks
+from receipt_checker.checks import LineItem, Receipt, fresh_note, parse_answer, retry_message, run_checks
 from receipt_checker.cord import map_label
 
 LABELS = json.loads((Path(__file__).parent / "fixtures/validation_labels.json").read_text())
@@ -112,3 +112,12 @@ def test_answer_parser():
 ])
 def test_unreadable_answers(text):
     assert parse_answer(text) is None
+
+
+def test_fresh_note_names_the_fields_but_shows_no_earlier_number():
+    bad = Receipt(line_items=[LineItem(name="Tea", quantity=2, unit_price=7000, line_price=15000)], subtotal=59000)
+    note = fresh_note(run_checks(bad))
+    assert "- the line prices and the subtotal" in note and "- the quantity, unit price and line price" in note
+    assert not any(char.isdigit() for char in note) and "Tea" not in note
+    assert fresh_note(run_checks(receipt([5], total=5))) is None
+    assert list(inspect.signature(fresh_note).parameters) == ["results"]

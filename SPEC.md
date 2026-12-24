@@ -190,3 +190,27 @@ The README holds the results tables. A plain HTML page shows the 5 worst extract
 6. An interrupted run gives the same receipts as an uninterrupted one.
 7. The same seed always gives the same claims.
 8. Every number in the README comes from a results file in this repo.
+
+---
+
+# Round 2: fix what round 1 found
+
+Round 1 showed two causes worth fixing. The model mixes up unit price and line price, and a retry that shows the model its old answer mostly gets the same answer back.
+
+## 15. What changes
+
+- **Prompt `v3_line_price`:** V2 plus rules for receipts that print one price per item, for amounts that aren't printed, and for common Indonesian receipt words. The ideas came from the round 1 failures, so the round 1 test split is now development data and gives no more final results.
+- **Fresh retry:** a new conversation with the photo and prompt, plus a note naming the fields that didn't agree. It shows no earlier number. It replaces the first answer only if it passes the checks. Otherwise the first answer stays and the receipt stays flagged.
+
+## 16. Fair comparison
+
+1. **Validation, 100 receipts.** Both prompts run once. Each failed receipt gets both kinds of retry, each starting from the same first answer. That gives six setups from two runs: two prompts, each with no retry, the old retry or the fresh retry.
+2. **Choice, by a rule fixed now:** the most receipts read fully right (all scorable amounts and all line items). Setups within 2 receipts of the best count as tied. Ties go to the fewest wrong totals, then the fastest.
+3. **New receipts, 100.** The round 1 setup (V2 with the old retry) and the chosen setup both run once on receipts nobody has looked at: the first 100 rows of the second CORD train file, skipping any photo that also appears in the data already used. The code refuses to score them before the choice is saved.
+4. **Result:** both setups on the same receipts, with the receipts each one alone got right and an exact sign test. Claims are generated and checked for both setups too.
+
+If the new setup isn't better on the new receipts, the README says so.
+
+## 17. Demo page
+
+One static page with real receipts. The visitor picks a receipt and a claim (honest, inflated, typo, sent twice) and sees the reading, the checks and the decision. Every decision is made beforehand by the Python checker, so the page has no second copy of the rules.

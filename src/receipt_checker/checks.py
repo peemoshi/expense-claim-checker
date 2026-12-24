@@ -255,12 +255,34 @@ def check_answer(text: str) -> list[CheckResult]:
     return run_checks(receipt) if receipt else []
 
 
-# ---------------------------------------------------------------- the one retry
+# ---------------------------------------------------------------- retries
 
 _RETRY = """Some numbers in your answer do not add up:
 {failures}
 
 Look at the photo again and re-read these numbers. One or more may be misread, or a line may be missing or repeated. Do not change a number just to make the sums work: if the receipt really prints these values, keep them. Return the complete answer again in the same format."""
+
+
+_DOUBTFUL = {
+    "C1": "the quantity, unit price and line price of an item",
+    "C2": "the line prices and the subtotal",
+    "C3": "the subtotal, tax, service charge, discount and total",
+    "C4": "the total, the cash paid and the change",
+    "C5": "the line prices and the total",
+}
+_FRESH = """
+
+An earlier reading of this receipt had numbers that did not agree with each other:
+{doubtful}
+
+Read those numbers from the photo again with extra care, digit by digit, and check which line each one belongs to. Do not calculate or change a number to make the sums work."""
+
+
+def fresh_note(results: list[CheckResult]) -> str | None:
+    """Added to the prompt for a new reading. It names the doubtful fields but shows no earlier value,
+    so the model can't repeat its old answer. None means no retry is needed."""
+    failed = dict.fromkeys(result.check for result in results if not result.passed)
+    return _FRESH.format(doubtful="\n".join(f"- {_DOUBTFUL[check]}" for check in failed)) if failed else None
 
 
 def retry_message(results: list[CheckResult]) -> str | None:

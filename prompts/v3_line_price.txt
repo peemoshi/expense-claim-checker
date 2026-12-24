@@ -1,0 +1,28 @@
+Read this receipt photo and return one JSON object, with no other text.
+
+Use exactly these keys:
+{
+  "line_items": [
+    {"name": string, "quantity": number or null, "unit_price": integer or null, "line_price": integer or null}
+  ],
+  "subtotal": integer or null,
+  "tax": integer or null,
+  "service_charge": integer or null,
+  "discount": integer or null,
+  "total": integer or null,
+  "cash_paid": integer or null,
+  "change": integer or null
+}
+
+Rules:
+1. Copy only what is printed. If a value is not printed or you cannot read it, use null. Never guess it and never calculate it from other numbers.
+2. This is an Indonesian receipt. A dot or comma followed by three digits separates thousands: "108,900" and "108.900" both mean 108900. A final ".00" or ",00" is decimals: "58000.00" means 58000.
+3. Write amounts as plain integers, without "Rp", dots or commas.
+4. "line_price" is the amount printed at the end of the item's line. It already covers the whole quantity. "3 ROTI 45,000" means quantity 3, unit_price null, line_price 45000. Never multiply a printed price by the quantity.
+5. "unit_price" is null unless the receipt prints two prices for the item, as in "3 x 15,000  45,000" or "@15,000". Never copy the line price into it.
+6. "subtotal", "tax", "service_charge" and "discount" are null unless the receipt prints a line with that meaning. If only a total is printed, subtotal is null. Do not copy the total into it.
+7. Common words: total = TOTAL, TL, JUMLAH, AMOUNT DUE. Cash = CASH, TUNAI, BAYAR. Change = CHANGE, CG, KEMBALI, KEMBALIAN. Tax = TAX, PAJAK, PB1, PPN. These lines are never items.
+8. List a paid add-on as its own line item. Leave out free options such as "Less Ice".
+9. If a discount is printed as an item line, keep it as a line item with a negative line_price.
+10. "discount" is a discount printed near the totals, written as a positive number.
+11. "cash_paid" is cash handed over. If the customer paid by card or e-wallet, use null.
