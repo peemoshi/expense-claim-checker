@@ -16,7 +16,7 @@ FILES = {
 }
 # Round 2's new receipts: the first 100 rows of that train file that aren't near-copies of
 # a photo in validation, test, or an earlier row. HOLDOUT_SKIPPED lists the rows left out.
-HOLDOUT_SKIPPED: tuple[int, ...] = ()
+HOLDOUT_SKIPPED = (21, 27, 34, 51, 83, 85)
 HOLDOUT_ROWS = tuple(row for row in range(100 + len(HOLDOUT_SKIPPED)) if row not in HOLDOUT_SKIPPED)
 
 _FIELDS = {

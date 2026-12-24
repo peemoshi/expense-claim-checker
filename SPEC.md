@@ -206,7 +206,7 @@ Round 1 showed two causes worth fixing. The model mixes up unit price and line p
 
 1. **Validation, 100 receipts.** Both prompts run once. Each failed receipt gets both kinds of retry, each starting from the same first answer. That gives six setups from two runs: two prompts, each with no retry, the old retry or the fresh retry.
 2. **Choice, by a rule fixed now:** the most receipts read fully right (all scorable amounts and all line items). Setups within 2 receipts of the best count as tied. Ties go to the fewest wrong totals, then the fastest.
-3. **New receipts, 100.** The round 1 setup (V2 with the old retry) and the chosen setup both run once on receipts nobody has looked at: the first 100 rows of the second CORD train file, skipping any photo that also appears in the data already used. The code refuses to score them before the choice is saved.
+3. **New receipts, 100.** The round 1 setup (V2 with the old retry) and the chosen setup both run once on receipts nobody has looked at: the first 100 rows of the second CORD train file, skipping any photo that also appears in the data already used or earlier in the same file. The image hash found six such rows: 21, 27, 34, 51, 83 and 85. The code refuses to score them before the choice is saved.
 4. **Result:** both setups on the same receipts, with the receipts each one alone got right and an exact sign test. Claims are generated and checked for both setups too.
 
 If the new setup isn't better on the new receipts, the README says so.
