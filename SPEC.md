@@ -214,3 +214,12 @@ If the new setup isn't better on the new receipts, the README says so.
 ## 17. Demo page
 
 One static page with real receipts. The visitor picks a receipt and a claim (honest, inflated, typo, sent twice) and sees the reading, the checks and the decision. Every decision is made beforehand by the Python checker, so the page has no second copy of the rules.
+
+## 18. Part A result, and what Part B will report
+
+Written after Part A and before the model read the new receipts.
+
+- The rule in section 16 chose **`v3_line_price` with no retry**. It read 40 of 100 validation receipts fully right, against 32 for the round 1 setup. It gained 8 receipts and lost none (sign test p = 0.008).
+- The fresh retry read 42 fully right. That is within the 2-receipt tie, so the faster setup won.
+- **Main result of Part B:** the round 1 setup against `v3_line_price` with no retry.
+- **Second result:** `v3_line_price` with the fresh retry. It is reported whatever it shows, and doesn't replace the main result.

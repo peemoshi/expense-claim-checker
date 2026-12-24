@@ -125,7 +125,8 @@ def confirm_on_holdout(root: Path, labels: dict[str, Label], decide) -> dict:
         raise NotChosen("The new receipts stay locked until `compare` has chosen a setup on validation.")
     saved = json.loads(choice.read_text())
     chosen = (saved["prompt"], saved["retry"])
-    setups = list(dict.fromkeys([BASELINE, chosen]))
+    # The chosen prompt with the fresh retry is a second result, declared before the run (SPEC section 18).
+    setups = list(dict.fromkeys([BASELINE, chosen, (chosen[0], "fresh")]))
     rows = load_split(root, "holdout", labels, tuple(dict.fromkeys(prompt for prompt, _ in setups)))
     scores, claims = {}, {}
     for setup in setups:
@@ -147,7 +148,7 @@ def confirm_on_holdout(root: Path, labels: dict[str, Label], decide) -> dict:
     text = "\n\n".join([
         f"New receipts, {len(labels)}, one run per prompt.",
         scores_table(scores),
-        f"Receipts only the new setup read fully right: {paired['only_new_right']}. "
+        f"Main comparison, {setup_name(BASELINE)} against {setup_name(chosen)}. Receipts only the new setup read fully right: {paired['only_new_right']}. "
         f"Only the old one: {paired['only_old_right']}. Sign test p = {paired['p_value']:.3f}.",
         table(["Claims", *(setup_name(s) for s in setups)], claim_rows),
     ])
