@@ -1,5 +1,7 @@
 # Expense claim checker
 
+By Imangali Bayangaliyev
+
 Reads receipt photos with an open vision-language model, looks for reading mistakes with arithmetic, and approves or flags employee expense claims.
 
 The model is Qwen3-VL-4B-Instruct on a free Colab T4 GPU. The receipts are from CORD v2, a public dataset of Indonesian receipts. The claims are synthetic, with known problems planted in them. Insurance claims pose a similar problem: read a bill, check it, and decide whether a person needs to look.
