@@ -4,7 +4,7 @@ Status: approved 2026-12-24, then cut in scope the same day so the project can b
 
 A vision-language model reads receipt photos into JSON. Arithmetic checks look for reading mistakes, the model gets one retry, and a claim checker approves or flags each employee claim.
 
-Numbers marked *(measured)* come from the CORD validation labels.
+Numbers marked *(measured)* come from CORD labels or photos, on validation unless stated.
 
 ## 1. Decisions
 
@@ -132,7 +132,7 @@ An unreadable answer counts as wrong for every field, but not as hallucinated. C
 | Over the limit | The receipt total or claimed amount is over the limit | found, not planted |
 | Non-reimbursable item | The receipt really contains one | found, not planted |
 
-The first four are planted on receipts that don't already breach the policy. A planted amount can still go over the limit, and then the claim has both problems. The share of claims with a problem depends on how many test receipts breach the policy.
+The first four are planted on receipts that don't already breach the policy. A planted amount can still go over the limit, and then the claim has both problems. On the test split 41 of 103 claims (40%) have a problem, more than the 30% planned, because more of its receipts breach the policy than on validation *(measured)*. I left the limit and word lists as they were set on validation.
 
 **Policy** (`config/policy.yaml`): limit of 250,000 rupiah per claim, the non-reimbursable word lists, and the image-hash threshold.
 
