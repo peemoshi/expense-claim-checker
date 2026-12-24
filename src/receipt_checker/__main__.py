@@ -100,21 +100,23 @@ def final(root: Path) -> None:
     print((root / "results/final.md").read_text())
 
 
-# Chosen by hand from round 1 to show different outcomes, including two misreadings.
+# Chosen by hand after the final run to show different outcomes, including two misreadings.
 DEMO_RECEIPTS = [
-    ("test_0049", "Read correctly"),
-    ("test_0066", "Has a plastic bag"),
-    ("test_0082", "Over the limit"),
-    ("test_0085", "Misread, caught by the sums"),
-    ("test_0019", "Misread, but the sums agree"),
+    ("holdout_0061", "Read correctly"),
+    ("holdout_0010", "Has a free plastic bag"),
+    ("holdout_0060", "Over the limit"),
+    ("holdout_0102", "Misread, caught by the sums"),
+    ("holdout_0082", "Misread, but the sums agree"),
 ]
 
 
 def build_demo(root: Path) -> None:
-    folder = cord.split_folder("test", root / "data")
+    """Show the chosen setup's readings of the new receipts."""
+    choice = json.loads((root / "results/choice.json").read_text())
+    folder = cord.split_folder("holdout", root / "data")
     labels = cord.read_labels(folder)
-    rows = load_rows(root / "results/test.jsonl", set(labels), (root / "prompts/v2_strict.txt").read_text(encoding="utf-8"))
-    readings = {k: reading(row) for k, row in rows.items()}
+    rows = compare.load_split(root, "holdout", labels, (choice["prompt"],))[choice["prompt"]]
+    readings = {k: compare.read_with(row, choice["retry"]) for k, row in rows.items()}
     data = demo.demo_data(DEMO_RECEIPTS, readings, labels, cord.read_images(folder),
                           load_policy(root / "config/policy.yaml"), root / "docs")
     print("Wrote", demo.write_demo(root / "docs", data))

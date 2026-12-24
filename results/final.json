@@ -1,0 +1,542 @@
+{
+ "setups": {
+  "v2_strict, old retry": {
+   "fully_right": {
+    "k": 33,
+    "n": 100,
+    "share": 0.33,
+    "low": 0.24563122674486615,
+    "high": 0.4269465628365927
+   },
+   "total_accuracy": {
+    "k": 99,
+    "n": 99,
+    "share": 1.0,
+    "low": 0.9626467873649092,
+    "high": 1.0
+   },
+   "all_fields": {
+    "k": 642,
+    "n": 698,
+    "share": 0.9197707736389685,
+    "low": 0.8972451336817989,
+    "high": 0.9377012670823536
+   },
+   "item_precision": {
+    "k": 287,
+    "n": 363,
+    "share": 0.790633608815427,
+    "low": 0.7458449092024847,
+    "high": 0.8293354443035138
+   },
+   "item_recall": {
+    "k": 287,
+    "n": 314,
+    "share": 0.9140127388535032,
+    "low": 0.8777851553227982,
+    "high": 0.9402327360974083
+   },
+   "hallucination": {
+    "k": 40,
+    "n": 329,
+    "share": 0.12158054711246201,
+    "low": 0.09056891488006621,
+    "high": 0.1613271655033486
+   },
+   "failed_checks": 30,
+   "wrong_totals": 0,
+   "wrong_totals_not_caught": 0,
+   "seconds_per_receipt": 22.404500000000006,
+   "right_receipts": [
+    "holdout_0000",
+    "holdout_0002",
+    "holdout_0006",
+    "holdout_0007",
+    "holdout_0008",
+    "holdout_0013",
+    "holdout_0018",
+    "holdout_0020",
+    "holdout_0024",
+    "holdout_0028",
+    "holdout_0029",
+    "holdout_0033",
+    "holdout_0037",
+    "holdout_0038",
+    "holdout_0042",
+    "holdout_0044",
+    "holdout_0049",
+    "holdout_0056",
+    "holdout_0060",
+    "holdout_0061",
+    "holdout_0068",
+    "holdout_0071",
+    "holdout_0074",
+    "holdout_0075",
+    "holdout_0080",
+    "holdout_0081",
+    "holdout_0086",
+    "holdout_0088",
+    "holdout_0089",
+    "holdout_0091",
+    "holdout_0094",
+    "holdout_0096",
+    "holdout_0105"
+   ]
+  },
+  "v3_line_price, no retry": {
+   "fully_right": {
+    "k": 42,
+    "n": 100,
+    "share": 0.42,
+    "low": 0.3279838260663658,
+    "high": 0.5179351337366737
+   },
+   "total_accuracy": {
+    "k": 98,
+    "n": 99,
+    "share": 0.98989898989899,
+    "low": 0.9449846847785951,
+    "high": 0.9982146927405587
+   },
+   "all_fields": {
+    "k": 649,
+    "n": 698,
+    "share": 0.9297994269340975,
+    "low": 0.9083997500729916,
+    "high": 0.9464941756240929
+   },
+   "item_precision": {
+    "k": 302,
+    "n": 354,
+    "share": 0.8531073446327684,
+    "low": 0.8124434315430228,
+    "high": 0.8861899822083185
+   },
+   "item_recall": {
+    "k": 302,
+    "n": 314,
+    "share": 0.9617834394904459,
+    "low": 0.9343989353283696,
+    "high": 0.9780056358710915
+   },
+   "hallucination": {
+    "k": 36,
+    "n": 329,
+    "share": 0.1094224924012158,
+    "low": 0.08009214126226338,
+    "high": 0.14776847182423306
+   },
+   "failed_checks": 19,
+   "wrong_totals": 1,
+   "wrong_totals_not_caught": 0,
+   "seconds_per_receipt": 15.452600000000002,
+   "right_receipts": [
+    "holdout_0000",
+    "holdout_0002",
+    "holdout_0006",
+    "holdout_0007",
+    "holdout_0008",
+    "holdout_0013",
+    "holdout_0018",
+    "holdout_0020",
+    "holdout_0023",
+    "holdout_0024",
+    "holdout_0025",
+    "holdout_0028",
+    "holdout_0029",
+    "holdout_0032",
+    "holdout_0033",
+    "holdout_0037",
+    "holdout_0038",
+    "holdout_0042",
+    "holdout_0044",
+    "holdout_0045",
+    "holdout_0049",
+    "holdout_0054",
+    "holdout_0056",
+    "holdout_0060",
+    "holdout_0061",
+    "holdout_0063",
+    "holdout_0068",
+    "holdout_0071",
+    "holdout_0074",
+    "holdout_0075",
+    "holdout_0078",
+    "holdout_0080",
+    "holdout_0081",
+    "holdout_0086",
+    "holdout_0088",
+    "holdout_0089",
+    "holdout_0091",
+    "holdout_0093",
+    "holdout_0094",
+    "holdout_0096",
+    "holdout_0103",
+    "holdout_0105"
+   ]
+  },
+  "v3_line_price, fresh retry": {
+   "fully_right": {
+    "k": 42,
+    "n": 100,
+    "share": 0.42,
+    "low": 0.3279838260663658,
+    "high": 0.5179351337366737
+   },
+   "total_accuracy": {
+    "k": 98,
+    "n": 99,
+    "share": 0.98989898989899,
+    "low": 0.9449846847785951,
+    "high": 0.9982146927405587
+   },
+   "all_fields": {
+    "k": 649,
+    "n": 698,
+    "share": 0.9297994269340975,
+    "low": 0.9083997500729916,
+    "high": 0.9464941756240929
+   },
+   "item_precision": {
+    "k": 302,
+    "n": 354,
+    "share": 0.8531073446327684,
+    "low": 0.8124434315430228,
+    "high": 0.8861899822083185
+   },
+   "item_recall": {
+    "k": 302,
+    "n": 314,
+    "share": 0.9617834394904459,
+    "low": 0.9343989353283696,
+    "high": 0.9780056358710915
+   },
+   "hallucination": {
+    "k": 36,
+    "n": 329,
+    "share": 0.1094224924012158,
+    "low": 0.08009214126226338,
+    "high": 0.14776847182423306
+   },
+   "failed_checks": 18,
+   "wrong_totals": 1,
+   "wrong_totals_not_caught": 0,
+   "seconds_per_receipt": 19.527699999999996,
+   "right_receipts": [
+    "holdout_0000",
+    "holdout_0002",
+    "holdout_0006",
+    "holdout_0007",
+    "holdout_0008",
+    "holdout_0013",
+    "holdout_0018",
+    "holdout_0020",
+    "holdout_0023",
+    "holdout_0024",
+    "holdout_0025",
+    "holdout_0028",
+    "holdout_0029",
+    "holdout_0032",
+    "holdout_0033",
+    "holdout_0037",
+    "holdout_0038",
+    "holdout_0042",
+    "holdout_0044",
+    "holdout_0045",
+    "holdout_0049",
+    "holdout_0054",
+    "holdout_0056",
+    "holdout_0060",
+    "holdout_0061",
+    "holdout_0063",
+    "holdout_0068",
+    "holdout_0071",
+    "holdout_0074",
+    "holdout_0075",
+    "holdout_0078",
+    "holdout_0080",
+    "holdout_0081",
+    "holdout_0086",
+    "holdout_0088",
+    "holdout_0089",
+    "holdout_0091",
+    "holdout_0093",
+    "holdout_0094",
+    "holdout_0096",
+    "holdout_0103",
+    "holdout_0105"
+   ]
+  }
+ },
+ "paired": {
+  "only_new_right": 9,
+  "only_old_right": 0,
+  "p_value": 0.00390625
+ },
+ "claims": {
+  "v2_strict, old retry": {
+   "claims": 107,
+   "with_a_problem": 40,
+   "flagged": 59,
+   "flagged_and_bad": 40,
+   "precision": {
+    "k": 40,
+    "n": 59,
+    "share": 0.6779661016949152,
+    "low": 0.5510500432372328,
+    "high": 0.7831242482868997
+   },
+   "recall": {
+    "k": 40,
+    "n": 40,
+    "share": 1.0,
+    "low": 0.9123783975415363,
+    "high": 1.0
+   },
+   "approved": {
+    "k": 48,
+    "n": 107,
+    "share": 0.4485981308411215,
+    "low": 0.35777334953299905,
+    "high": 0.5429858058315988
+   },
+   "by_problem": {
+    "amount_mismatch": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "typo": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "duplicate": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "duplicate_cropped": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "over_limit": {
+     "claims": 16,
+     "flagged": 16,
+     "flagged_for_this_reason": 16
+    },
+    "non_reimbursable": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    }
+   },
+   "by_reason": {
+    "amount_differs": {
+     "flags": 6,
+     "right": 6
+    },
+    "possible_typo": {
+     "flags": 6,
+     "right": 6
+    },
+    "duplicate": {
+     "flags": 8,
+     "right": 8
+    },
+    "over_limit": {
+     "flags": 16,
+     "right": 16
+    },
+    "non_reimbursable": {
+     "flags": 6,
+     "right": 6
+    }
+   },
+   "wrong_approvals": 0,
+   "wrong_approvals_from_reading_errors": 0,
+   "honest_flagged": 19,
+   "honest_flagged_from_reading_errors": 14,
+   "honest_flagged_with_perfect_reading": 7,
+   "misread_totals": 0,
+   "misread_totals_flagged": 0
+  },
+  "v3_line_price, no retry": {
+   "claims": 107,
+   "with_a_problem": 40,
+   "flagged": 51,
+   "flagged_and_bad": 40,
+   "precision": {
+    "k": 40,
+    "n": 51,
+    "share": 0.7843137254901961,
+    "low": 0.6537364030098194,
+    "high": 0.8750606164635377
+   },
+   "recall": {
+    "k": 40,
+    "n": 40,
+    "share": 1.0,
+    "low": 0.9123783975415363,
+    "high": 1.0
+   },
+   "approved": {
+    "k": 56,
+    "n": 107,
+    "share": 0.5233644859813084,
+    "low": 0.4295706206530509,
+    "high": 0.6155388541812226
+   },
+   "by_problem": {
+    "amount_mismatch": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "typo": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "duplicate": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "duplicate_cropped": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "over_limit": {
+     "claims": 16,
+     "flagged": 16,
+     "flagged_for_this_reason": 16
+    },
+    "non_reimbursable": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    }
+   },
+   "by_reason": {
+    "amount_differs": {
+     "flags": 6,
+     "right": 6
+    },
+    "possible_typo": {
+     "flags": 7,
+     "right": 6
+    },
+    "duplicate": {
+     "flags": 8,
+     "right": 8
+    },
+    "over_limit": {
+     "flags": 16,
+     "right": 16
+    },
+    "non_reimbursable": {
+     "flags": 6,
+     "right": 6
+    }
+   },
+   "wrong_approvals": 0,
+   "wrong_approvals_from_reading_errors": 0,
+   "honest_flagged": 11,
+   "honest_flagged_from_reading_errors": 6,
+   "honest_flagged_with_perfect_reading": 7,
+   "misread_totals": 1,
+   "misread_totals_flagged": 1
+  },
+  "v3_line_price, fresh retry": {
+   "claims": 107,
+   "with_a_problem": 40,
+   "flagged": 51,
+   "flagged_and_bad": 40,
+   "precision": {
+    "k": 40,
+    "n": 51,
+    "share": 0.7843137254901961,
+    "low": 0.6537364030098194,
+    "high": 0.8750606164635377
+   },
+   "recall": {
+    "k": 40,
+    "n": 40,
+    "share": 1.0,
+    "low": 0.9123783975415363,
+    "high": 1.0
+   },
+   "approved": {
+    "k": 56,
+    "n": 107,
+    "share": 0.5233644859813084,
+    "low": 0.4295706206530509,
+    "high": 0.6155388541812226
+   },
+   "by_problem": {
+    "amount_mismatch": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "typo": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    },
+    "duplicate": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "duplicate_cropped": {
+     "claims": 4,
+     "flagged": 4,
+     "flagged_for_this_reason": 4
+    },
+    "over_limit": {
+     "claims": 16,
+     "flagged": 16,
+     "flagged_for_this_reason": 16
+    },
+    "non_reimbursable": {
+     "claims": 6,
+     "flagged": 6,
+     "flagged_for_this_reason": 6
+    }
+   },
+   "by_reason": {
+    "amount_differs": {
+     "flags": 6,
+     "right": 6
+    },
+    "possible_typo": {
+     "flags": 7,
+     "right": 6
+    },
+    "duplicate": {
+     "flags": 8,
+     "right": 8
+    },
+    "over_limit": {
+     "flags": 16,
+     "right": 16
+    },
+    "non_reimbursable": {
+     "flags": 6,
+     "right": 6
+    }
+   },
+   "wrong_approvals": 0,
+   "wrong_approvals_from_reading_errors": 0,
+   "honest_flagged": 11,
+   "honest_flagged_from_reading_errors": 6,
+   "honest_flagged_with_perfect_reading": 7,
+   "misread_totals": 1,
+   "misread_totals_flagged": 1
+  }
+ }
+}

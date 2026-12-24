@@ -1,5 +1,7 @@
 # Round 2: run the model on Google Colab
 
+Both parts are done, and their answers are in `results/validation/` and `results/holdout/`. You only need this guide to repeat the run.
+
 There are two parts. Part A finds the best setup. Part B tests it on 100 new receipts. You bring the results back after each part.
 
 **Time:** round 1 took about 32 minutes for 100 receipts. Each prompt now also tries a second kind of retry, so expect roughly 40 minutes per prompt: about 80 minutes for Part A and 80 for Part B.
