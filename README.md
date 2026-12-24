@@ -169,7 +169,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m receipt_checker prepare
 ```
 
-`prepare` downloads the CORD test split (234 MB) and makes the claims. Next, follow [RUN_COLAB.md](RUN_COLAB.md) to get `results/test.jsonl`, then:
+`prepare` downloads the CORD test split (234 MB) and makes the claims. The model's answers from round 1 are already in `results/test.jsonl`, so you don't need a GPU to repeat the evaluation:
 
 ```bash
 .venv/bin/python -m receipt_checker evaluate
@@ -177,11 +177,20 @@ python3.11 -m venv .venv
 
 This writes the tables above, `results/evaluation.json`, the list of possible label errors, and the failure page `report/index.html`. [SPEC.md](SPEC.md) explains every check and metric.
 
+To build the demo page in `docs/index.html`:
+
+```bash
+.venv/bin/python -m receipt_checker demo
+```
+
+## Round 2, in progress
+
+A new prompt and a retry that doesn't show the model its old answer are built and tested, but the model hasn't been run with them yet. Section 15 onwards in [SPEC.md](SPEC.md) explains how they will be compared, and [RUN_COLAB.md](RUN_COLAB.md) how to run them.
+
 ## Next steps
 
-- Fix the unit price confusion in the prompt, for example with a rule for receipts that print only a line price. Test it on the validation split.
-- Change the retry. Ask for the doubtful numbers again without showing the previous answer, so the model can't just repeat it.
-- Compare four prompts: basic, strict, read-first and one with a worked example.
+- Finish round 2.
+- Try a read-first prompt and one with a worked example.
 - Add Gemini as a stronger comparison model.
 - Try Qwen3-VL-8B in 4-bit.
 - Lock the test split in code, so it can't be scored before a setup is chosen.

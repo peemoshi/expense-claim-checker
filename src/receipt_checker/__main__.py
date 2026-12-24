@@ -4,6 +4,7 @@ prepare   make the round 1 claims (before Colab)
 evaluate  round 1 results on the test split
 compare   round 2: compare both prompts and all retries on validation, and choose
 final     round 2: old setup against the chosen one on new receipts
+demo      build the demo page in docs/
 """
 
 import argparse
@@ -11,7 +12,7 @@ import csv
 import json
 from pathlib import Path
 
-from . import compare, cord, evaluation, report
+from . import compare, cord, demo, evaluation, report
 from .checks import run_checks
 from .claims import ClaimSet, check_claims, load_policy, make_claims
 from .images import photo_hashes
@@ -99,8 +100,28 @@ def final(root: Path) -> None:
     print((root / "results/final.md").read_text())
 
 
+# Chosen by hand from round 1 to show different outcomes, including two misreadings.
+DEMO_RECEIPTS = [
+    ("test_0049", "Read correctly"),
+    ("test_0066", "Has a plastic bag"),
+    ("test_0082", "Over the limit"),
+    ("test_0085", "Misread, caught by the sums"),
+    ("test_0019", "Misread, but the sums agree"),
+]
+
+
+def build_demo(root: Path) -> None:
+    folder = cord.split_folder("test", root / "data")
+    labels = cord.read_labels(folder)
+    rows = load_rows(root / "results/test.jsonl", set(labels), (root / "prompts/v2_strict.txt").read_text(encoding="utf-8"))
+    readings = {k: reading(row) for k, row in rows.items()}
+    data = demo.demo_data(DEMO_RECEIPTS, readings, labels, cord.read_images(folder),
+                          load_policy(root / "config/policy.yaml"), root / "docs")
+    print("Wrote", demo.write_demo(root / "docs", data))
+
+
 def main() -> None:
-    commands = {"prepare": prepare, "evaluate": evaluate, "compare": compare_setups, "final": final}
+    commands = {"prepare": prepare, "evaluate": evaluate, "compare": compare_setups, "final": final, "demo": build_demo}
     parser = argparse.ArgumentParser(
         prog="receipt_checker", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )

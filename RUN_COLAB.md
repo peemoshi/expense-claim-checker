@@ -1,50 +1,50 @@
-# Run the model on Google Colab
+# Round 2: run the model on Google Colab
 
-You do this once. You need a Google account and about 10 GB of free space on the Colab machine, which it has. Google Drive only stores a small text file.
+There are two parts. Part A finds the best setup. Part B tests it on 100 new receipts. You bring the results back after each part.
 
-## 1. Open the notebook
+**Time:** round 1 took about 32 minutes for 100 receipts. Each prompt now also tries a second kind of retry, so expect roughly 40 minutes per prompt: about 80 minutes for Part A and 80 for Part B.
+
+## 1. Open the new notebook
 
 1. Go to <https://colab.research.google.com> and choose **File → Upload notebook**.
-2. Upload `notebooks/run_vlm_colab.ipynb` from this repo.
+2. Upload the **new** `run_vlm_colab.ipynb`. The one from round 1 won't work.
 3. Choose **Runtime → Change runtime type → T4 GPU → Save**.
 
 ## 2. Run cells 1 to 5, in order
 
-1. **Install.** It should print `Tesla T4`. If Colab asks to restart the session, accept and run this cell again.
-2. **Drive and upload.** Allow access to Google Drive. In the upload box, select both files at once:
-   - `src/receipt_checker/checks.py`
-   - `prompts/v2_strict.txt`
+1. **Install.** It should print `Tesla T4`. A red warning about `datasets` is fine. If Colab asks to restart, accept and run this cell again.
+2. **Drive and upload.** Allow access to Google Drive, then select all three files at once: `checks.py`, `v2_strict.txt` and `v3_line_price.txt`. It should end with `Ready:` and all three names.
 3. **Receipt code.** Nothing to do.
 4. **Load the model.** Two cells. The first downloads about 9 GB.
 5. **Load the receipts.** Nothing to do.
 
-Don't edit the two files or the notebook. The repo checks that Colab used the same code.
+## 3. Trial
 
-## 3. Trial on 3 receipts
+Run cell 6. It reads 3 receipts and prints one answer. If it is blank or nonsense, stop and send me the output.
 
-Run cell 6. It should print three lines with a time each, then an answer that looks like receipt JSON.
+## 4. Part A
 
-**If it is blank, repeats one character or shows an error, stop and send me the output.** Don't start the real run.
+1. Run cell 7. It reads 100 receipts with the old prompt, then the same 100 with the new one.
+2. It is finished when it has said **100 of 100 receipts saved** twice.
+3. Run cell 9 to download `round2_results.zip`, and give it to me.
 
-## 4. The real run
+**If Colab disconnects:** connect again, run cells 1 to 5, then cell 7. It skips what is already saved. The free GPU has a daily limit, so you may have to continue the next day.
 
-Run cell 7. It reads the 100 test receipts and retries those that fail a check. Each line shows roughly how many minutes are left.
+## 5. Part B, only after I tell you
 
-- Keep the tab open. Free sessions can end if you leave them.
-- **If Colab disconnects:** connect again, run cells 1 to 5, then cell 7. It skips the receipts already saved, and won't ask for the two files again.
-- **If it says a receipt was skipped:** run cell 7 again when it ends.
-- It is finished when it says **100 of 100 receipts saved**.
+1. In cell 8, change `PART_A_IS_CHOSEN = False` to `True`, then run it.
+2. When it has said **100 of 100 receipts saved** twice, run cell 9 again and give me the new zip.
 
-Please run it only once, and don't change anything after looking at the answers. The test receipts are the final exam.
+Don't run Part B early, and don't change anything after looking at its answers. It is the final exam on receipts nobody has seen.
 
-## 5. Bring the results back
+## For reference: the commands I run
 
-1. Run cell 8. Your browser downloads `test.jsonl`. The same file is in Google Drive under `receipt_checker`.
-2. Put it in this repo as `results/test.jsonl`.
-3. Tell me it's there, or run this yourself:
+The files go in `results/validation/` and `results/holdout/`.
 
 ```bash
-.venv/bin/python -m receipt_checker evaluate
+.venv/bin/python -m receipt_checker compare
 ```
 
-It stops with a clear message if receipts are missing or repeated, or if Colab's checks differ from this repo's.
+```bash
+.venv/bin/python -m receipt_checker final
+```
