@@ -9,5 +9,5 @@ non_reimbursable_items:
   carrier_bags: [plastic bag, plastik, paper bag, shopping bag, kantong]
 
 # Two photos count as the same when their image hashes differ by at most this many of 256 bits.
-# Set on validation images only.
-duplicate_hash_distance: 0
+# Set on validation photos: 2-4% crops differed by at most 27, different receipts by at least 50.
+duplicate_hash_distance: 38

@@ -148,6 +148,10 @@ The first four are planted on receipts that don't already breach the policy. A p
 
 Otherwise it approves.
 
+The image hash compares each photo with slightly inset copies of the other, so a crop still lines up. On validation, crops differed by at most 27 of 256 bits and different receipts by at least 50 *(measured)*, so the threshold is 38.
+
+CORD stores some photos twice under different IDs, for example validation 16/38 and 27/44. The checker should flag the second one. These claims were not planted as duplicates, so they count as wrong flags in the metrics, and the README names them.
+
 Cropped photos are made locally and found by image hash only. The model doesn't read them, so the other rules use the reading of the original photo.
 
 **Metrics**, shown as counts:

@@ -11,7 +11,7 @@ from receipt_checker.claims import (
     PLANTED, Claim, check_claims, is_one_digit_slip, load_policy, make_claims,
 )
 from receipt_checker.cord import crop_image, map_label
-from receipt_checker.images import hash_distance, image_hash
+from receipt_checker.images import photo_distance, photo_hashes
 from receipt_checker.results import Reading
 
 ROOT = Path(__file__).parents[1]
@@ -30,7 +30,7 @@ def claim(number=1, amount=50000, receipt_id="r1", image_id=None):
 
 
 def reasons(reading, amount=50000):
-    return set(check_claims([claim(amount=amount)], {"r1": reading}, {"r1": 0}, POLICY)["C001"].reasons)
+    return set(check_claims([claim(amount=amount)], {"r1": reading}, {"r1": (0,)}, POLICY)["C001"].reasons)
 
 
 def test_honest_claim_is_approved():
@@ -58,7 +58,7 @@ def test_doubtful_readings_are_flagged():
 
 def test_only_the_later_duplicate_is_flagged():
     claims = [claim(2, image_id="r1_crop"), claim(1)]
-    result = check_claims(claims, {"r1": read()}, {"r1": 0, "r1_crop": 0}, POLICY)
+    result = check_claims(claims, {"r1": read()}, {"r1": (0,), "r1_crop": (1,)}, POLICY)
     assert not result["C001"].flagged
     assert result["C002"].reasons == {"duplicate": "Same photo as claim C001."}
 
@@ -93,18 +93,22 @@ def test_perfect_readings_catch_every_planted_problem():
     made = make_claims(LABELS, POLICY)
     readings = {k: Reading(v.receipt, run_checks(v.receipt)) for k, v in LABELS.items()}
     rng = random.Random(0)
-    hashes = {k: rng.getrandbits(256) for k in LABELS}
+    hashes = {k: (rng.getrandbits(256),) for k in LABELS}
     hashes |= {crop: hashes[crop.removesuffix("_crop")] for crop in made.crops}
     decisions = check_claims(made.claims, readings, hashes, POLICY)
     assert all(decisions[claim_id].flagged for claim_id, problems in made.problems.items() if problems)
 
 
-def test_image_hash_is_equal_for_equal_photos_and_close_for_crops():
-    rng = random.Random(1)
-    photo = Image.frombytes("L", (12, 16), rng.randbytes(192)).resize((600, 800), Image.Resampling.BICUBIC)
+def photo(seed):
     out = io.BytesIO()
-    photo.save(out, format="PNG")
-    original = image_hash(out.getvalue())
-    cropped = image_hash(crop_image(out.getvalue(), (0.02, 0.02, 0.02, 0.02)))
-    assert hash_distance(original, image_hash(out.getvalue())) == 0
-    assert hash_distance(original, cropped) < 80
+    small = Image.frombytes("L", (12, 16), random.Random(seed).randbytes(192))
+    small.resize((600, 800), Image.Resampling.BICUBIC).save(out, format="PNG")
+    return out.getvalue()
+
+
+def test_photo_hash_finds_copies_and_crops_but_not_other_photos():
+    original, limit = photo(1), POLICY.duplicate_hash_distance
+    cropped = crop_image(original, (0.02, 0.035, 0.04, 0.025))
+    assert photo_distance(photo_hashes(original), photo_hashes(original)) == 0
+    assert photo_distance(photo_hashes(original), photo_hashes(cropped)) <= limit
+    assert photo_distance(photo_hashes(photo(2)), photo_hashes(original)) > limit

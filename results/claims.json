@@ -1,0 +1,1150 @@
+{
+ "claims": [
+  {
+   "claim_id": "C001",
+   "employee_id": "E026",
+   "receipt_id": "test_0019",
+   "image_id": "test_0019",
+   "category": "meals",
+   "amount": 176000,
+   "submitted": "2026-10-01"
+  },
+  {
+   "claim_id": "C002",
+   "employee_id": "E028",
+   "receipt_id": "test_0034",
+   "image_id": "test_0034",
+   "category": "meals",
+   "amount": 93500,
+   "submitted": "2026-10-02"
+  },
+  {
+   "claim_id": "C003",
+   "employee_id": "E028",
+   "receipt_id": "test_0069",
+   "image_id": "test_0069",
+   "category": "meals",
+   "amount": 74000,
+   "submitted": "2026-10-03"
+  },
+  {
+   "claim_id": "C004",
+   "employee_id": "E003",
+   "receipt_id": "test_0071",
+   "image_id": "test_0071",
+   "category": "meals",
+   "amount": 198000,
+   "submitted": "2026-10-03"
+  },
+  {
+   "claim_id": "C005",
+   "employee_id": "E026",
+   "receipt_id": "test_0063",
+   "image_id": "test_0063",
+   "category": "meals",
+   "amount": 57000,
+   "submitted": "2026-10-07"
+  },
+  {
+   "claim_id": "C006",
+   "employee_id": "E011",
+   "receipt_id": "test_0022",
+   "image_id": "test_0022",
+   "category": "meals",
+   "amount": 40000,
+   "submitted": "2026-10-09"
+  },
+  {
+   "claim_id": "C007",
+   "employee_id": "E007",
+   "receipt_id": "test_0007",
+   "image_id": "test_0007",
+   "category": "meals",
+   "amount": 111000,
+   "submitted": "2026-10-10"
+  },
+  {
+   "claim_id": "C008",
+   "employee_id": "E024",
+   "receipt_id": "test_0027",
+   "image_id": "test_0027",
+   "category": "meals",
+   "amount": 616000,
+   "submitted": "2026-10-10"
+  },
+  {
+   "claim_id": "C009",
+   "employee_id": "E006",
+   "receipt_id": "test_0031",
+   "image_id": "test_0031",
+   "category": "meals",
+   "amount": 113886,
+   "submitted": "2026-10-10"
+  },
+  {
+   "claim_id": "C010",
+   "employee_id": "E020",
+   "receipt_id": "test_0036",
+   "image_id": "test_0036",
+   "category": "meals",
+   "amount": 40000,
+   "submitted": "2026-10-10"
+  },
+  {
+   "claim_id": "C011",
+   "employee_id": "E009",
+   "receipt_id": "test_0089",
+   "image_id": "test_0089",
+   "category": "meals",
+   "amount": 440000,
+   "submitted": "2026-10-10"
+  },
+  {
+   "claim_id": "C012",
+   "employee_id": "E006",
+   "receipt_id": "test_0016",
+   "image_id": "test_0016",
+   "category": "meals",
+   "amount": 770000,
+   "submitted": "2026-10-11"
+  },
+  {
+   "claim_id": "C013",
+   "employee_id": "E013",
+   "receipt_id": "test_0058",
+   "image_id": "test_0058",
+   "category": "meals",
+   "amount": 60500,
+   "submitted": "2026-10-12"
+  },
+  {
+   "claim_id": "C014",
+   "employee_id": "E007",
+   "receipt_id": "test_0067",
+   "image_id": "test_0067",
+   "category": "meals",
+   "amount": 11000,
+   "submitted": "2026-10-12"
+  },
+  {
+   "claim_id": "C015",
+   "employee_id": "E025",
+   "receipt_id": "test_0087",
+   "image_id": "test_0087",
+   "category": "meals",
+   "amount": 40150,
+   "submitted": "2026-10-12"
+  },
+  {
+   "claim_id": "C016",
+   "employee_id": "E012",
+   "receipt_id": "test_0094",
+   "image_id": "test_0094",
+   "category": "meals",
+   "amount": 140063,
+   "submitted": "2026-10-13"
+  },
+  {
+   "claim_id": "C017",
+   "employee_id": "E027",
+   "receipt_id": "test_0099",
+   "image_id": "test_0099",
+   "category": "meals",
+   "amount": 75000,
+   "submitted": "2026-10-14"
+  },
+  {
+   "claim_id": "C018",
+   "employee_id": "E027",
+   "receipt_id": "test_0008",
+   "image_id": "test_0008",
+   "category": "meals",
+   "amount": 50000,
+   "submitted": "2026-10-15"
+  },
+  {
+   "claim_id": "C019",
+   "employee_id": "E018",
+   "receipt_id": "test_0098",
+   "image_id": "test_0098",
+   "category": "meals",
+   "amount": 250690,
+   "submitted": "2026-10-15"
+  },
+  {
+   "claim_id": "C020",
+   "employee_id": "E013",
+   "receipt_id": "test_0058",
+   "image_id": "test_0058_crop",
+   "category": "meals",
+   "amount": 60500,
+   "submitted": "2026-10-16"
+  },
+  {
+   "claim_id": "C021",
+   "employee_id": "E016",
+   "receipt_id": "test_0062",
+   "image_id": "test_0062",
+   "category": "meals",
+   "amount": 48000,
+   "submitted": "2026-10-16"
+  },
+  {
+   "claim_id": "C022",
+   "employee_id": "E015",
+   "receipt_id": "test_0003",
+   "image_id": "test_0003",
+   "category": "groceries",
+   "amount": 12500,
+   "submitted": "2026-10-17"
+  },
+  {
+   "claim_id": "C023",
+   "employee_id": "E012",
+   "receipt_id": "test_0043",
+   "image_id": "test_0043",
+   "category": "meals",
+   "amount": 165000,
+   "submitted": "2026-10-17"
+  },
+  {
+   "claim_id": "C024",
+   "employee_id": "E027",
+   "receipt_id": "test_0099",
+   "image_id": "test_0099",
+   "category": "meals",
+   "amount": 75000,
+   "submitted": "2026-10-17"
+  },
+  {
+   "claim_id": "C025",
+   "employee_id": "E014",
+   "receipt_id": "test_0001",
+   "image_id": "test_0001",
+   "category": "meals",
+   "amount": 91000,
+   "submitted": "2026-10-18"
+  },
+  {
+   "claim_id": "C026",
+   "employee_id": "E012",
+   "receipt_id": "test_0043",
+   "image_id": "test_0043_crop",
+   "category": "meals",
+   "amount": 165000,
+   "submitted": "2026-10-18"
+  },
+  {
+   "claim_id": "C027",
+   "employee_id": "E029",
+   "receipt_id": "test_0090",
+   "image_id": "test_0090",
+   "category": "meals",
+   "amount": 29500,
+   "submitted": "2026-10-19"
+  },
+  {
+   "claim_id": "C028",
+   "employee_id": "E021",
+   "receipt_id": "test_0081",
+   "image_id": "test_0081",
+   "category": "meals",
+   "amount": 50000,
+   "submitted": "2026-10-20"
+  },
+  {
+   "claim_id": "C029",
+   "employee_id": "E003",
+   "receipt_id": "test_0091",
+   "image_id": "test_0091",
+   "category": "meals",
+   "amount": 28500,
+   "submitted": "2026-10-21"
+  },
+  {
+   "claim_id": "C030",
+   "employee_id": "E013",
+   "receipt_id": "test_0092",
+   "image_id": "test_0092",
+   "category": "meals",
+   "amount": 240000,
+   "submitted": "2026-10-21"
+  },
+  {
+   "claim_id": "C031",
+   "employee_id": "E005",
+   "receipt_id": "test_0056",
+   "image_id": "test_0056",
+   "category": "meals",
+   "amount": 8999,
+   "submitted": "2026-10-22"
+  },
+  {
+   "claim_id": "C032",
+   "employee_id": "E014",
+   "receipt_id": "test_0065",
+   "image_id": "test_0065",
+   "category": "groceries",
+   "amount": 13000,
+   "submitted": "2026-10-23"
+  },
+  {
+   "claim_id": "C033",
+   "employee_id": "E017",
+   "receipt_id": "test_0012",
+   "image_id": "test_0012",
+   "category": "meals",
+   "amount": 120000,
+   "submitted": "2026-10-24"
+  },
+  {
+   "claim_id": "C034",
+   "employee_id": "E016",
+   "receipt_id": "test_0062",
+   "image_id": "test_0062",
+   "category": "meals",
+   "amount": 48000,
+   "submitted": "2026-10-24"
+  },
+  {
+   "claim_id": "C035",
+   "employee_id": "E010",
+   "receipt_id": "test_0029",
+   "image_id": "test_0029",
+   "category": "meals",
+   "amount": 145900,
+   "submitted": "2026-10-25"
+  },
+  {
+   "claim_id": "C036",
+   "employee_id": "E027",
+   "receipt_id": "test_0035",
+   "image_id": "test_0035",
+   "category": "meals",
+   "amount": 54000,
+   "submitted": "2026-10-25"
+  },
+  {
+   "claim_id": "C037",
+   "employee_id": "E003",
+   "receipt_id": "test_0010",
+   "image_id": "test_0010",
+   "category": "meals",
+   "amount": 17000,
+   "submitted": "2026-10-26"
+  },
+  {
+   "claim_id": "C038",
+   "employee_id": "E026",
+   "receipt_id": "test_0000",
+   "image_id": "test_0000",
+   "category": "meals",
+   "amount": 600000,
+   "submitted": "2026-10-27"
+  },
+  {
+   "claim_id": "C039",
+   "employee_id": "E013",
+   "receipt_id": "test_0064",
+   "image_id": "test_0064",
+   "category": "meals",
+   "amount": 16000,
+   "submitted": "2026-10-27"
+  },
+  {
+   "claim_id": "C040",
+   "employee_id": "E014",
+   "receipt_id": "test_0018",
+   "image_id": "test_0018",
+   "category": "meals",
+   "amount": 194500,
+   "submitted": "2026-10-28"
+  },
+  {
+   "claim_id": "C041",
+   "employee_id": "E004",
+   "receipt_id": "test_0048",
+   "image_id": "test_0048",
+   "category": "meals",
+   "amount": 25000,
+   "submitted": "2026-10-28"
+  },
+  {
+   "claim_id": "C042",
+   "employee_id": "E018",
+   "receipt_id": "test_0073",
+   "image_id": "test_0073",
+   "category": "meals",
+   "amount": 22000,
+   "submitted": "2026-10-28"
+  },
+  {
+   "claim_id": "C043",
+   "employee_id": "E011",
+   "receipt_id": "test_0078",
+   "image_id": "test_0078",
+   "category": "meals",
+   "amount": 30000,
+   "submitted": "2026-10-28"
+  },
+  {
+   "claim_id": "C044",
+   "employee_id": "E027",
+   "receipt_id": "test_0096",
+   "image_id": "test_0096",
+   "category": "meals",
+   "amount": 41000,
+   "submitted": "2026-10-28"
+  },
+  {
+   "claim_id": "C045",
+   "employee_id": "E016",
+   "receipt_id": "test_0017",
+   "image_id": "test_0017",
+   "category": "meals",
+   "amount": 91000,
+   "submitted": "2026-10-29"
+  },
+  {
+   "claim_id": "C046",
+   "employee_id": "E023",
+   "receipt_id": "test_0059",
+   "image_id": "test_0059",
+   "category": "groceries",
+   "amount": 680500,
+   "submitted": "2026-10-29"
+  },
+  {
+   "claim_id": "C047",
+   "employee_id": "E011",
+   "receipt_id": "test_0078",
+   "image_id": "test_0078_crop",
+   "category": "meals",
+   "amount": 30000,
+   "submitted": "2026-10-31"
+  },
+  {
+   "claim_id": "C048",
+   "employee_id": "E006",
+   "receipt_id": "test_0005",
+   "image_id": "test_0005",
+   "category": "meals",
+   "amount": 31000,
+   "submitted": "2026-11-01"
+  },
+  {
+   "claim_id": "C049",
+   "employee_id": "E023",
+   "receipt_id": "test_0045",
+   "image_id": "test_0045",
+   "category": "meals",
+   "amount": 88000,
+   "submitted": "2026-11-02"
+  },
+  {
+   "claim_id": "C050",
+   "employee_id": "E009",
+   "receipt_id": "test_0025",
+   "image_id": "test_0025",
+   "category": "meals",
+   "amount": 43000,
+   "submitted": "2026-11-03"
+  },
+  {
+   "claim_id": "C051",
+   "employee_id": "E003",
+   "receipt_id": "test_0041",
+   "image_id": "test_0041",
+   "category": "meals",
+   "amount": 365000,
+   "submitted": "2026-11-03"
+  },
+  {
+   "claim_id": "C052",
+   "employee_id": "E019",
+   "receipt_id": "test_0086",
+   "image_id": "test_0086",
+   "category": "meals",
+   "amount": 22000,
+   "submitted": "2026-11-03"
+  },
+  {
+   "claim_id": "C053",
+   "employee_id": "E021",
+   "receipt_id": "test_0060",
+   "image_id": "test_0060",
+   "category": "meals",
+   "amount": 26250,
+   "submitted": "2026-11-08"
+  },
+  {
+   "claim_id": "C054",
+   "employee_id": "E001",
+   "receipt_id": "test_0097",
+   "image_id": "test_0097",
+   "category": "meals",
+   "amount": 55000,
+   "submitted": "2026-11-09"
+  },
+  {
+   "claim_id": "C055",
+   "employee_id": "E004",
+   "receipt_id": "test_0030",
+   "image_id": "test_0030",
+   "category": "meals",
+   "amount": 31500,
+   "submitted": "2026-11-10"
+  },
+  {
+   "claim_id": "C056",
+   "employee_id": "E005",
+   "receipt_id": "test_0002",
+   "image_id": "test_0002",
+   "category": "meals",
+   "amount": 28000,
+   "submitted": "2026-11-11"
+  },
+  {
+   "claim_id": "C057",
+   "employee_id": "E013",
+   "receipt_id": "test_0006",
+   "image_id": "test_0006",
+   "category": "meals",
+   "amount": 46000,
+   "submitted": "2026-11-11"
+  },
+  {
+   "claim_id": "C058",
+   "employee_id": "E020",
+   "receipt_id": "test_0082",
+   "image_id": "test_0082",
+   "category": "meals",
+   "amount": 385000,
+   "submitted": "2026-11-11"
+  },
+  {
+   "claim_id": "C059",
+   "employee_id": "E006",
+   "receipt_id": "test_0005",
+   "image_id": "test_0005",
+   "category": "meals",
+   "amount": 31000,
+   "submitted": "2026-11-12"
+  },
+  {
+   "claim_id": "C060",
+   "employee_id": "E016",
+   "receipt_id": "test_0014",
+   "image_id": "test_0014",
+   "category": "meals",
+   "amount": 281435,
+   "submitted": "2026-11-12"
+  },
+  {
+   "claim_id": "C061",
+   "employee_id": "E011",
+   "receipt_id": "test_0024",
+   "image_id": "test_0024",
+   "category": "meals",
+   "amount": 118000,
+   "submitted": "2026-11-13"
+  },
+  {
+   "claim_id": "C062",
+   "employee_id": "E023",
+   "receipt_id": "test_0095",
+   "image_id": "test_0095",
+   "category": "meals",
+   "amount": 617999,
+   "submitted": "2026-11-13"
+  },
+  {
+   "claim_id": "C063",
+   "employee_id": "E025",
+   "receipt_id": "test_0066",
+   "image_id": "test_0066",
+   "category": "meals",
+   "amount": 40000,
+   "submitted": "2026-11-15"
+  },
+  {
+   "claim_id": "C064",
+   "employee_id": "E007",
+   "receipt_id": "test_0072",
+   "image_id": "test_0072",
+   "category": "meals",
+   "amount": 17500,
+   "submitted": "2026-11-15"
+  },
+  {
+   "claim_id": "C065",
+   "employee_id": "E027",
+   "receipt_id": "test_0075",
+   "image_id": "test_0075",
+   "category": "meals",
+   "amount": 282000,
+   "submitted": "2026-11-15"
+  },
+  {
+   "claim_id": "C066",
+   "employee_id": "E021",
+   "receipt_id": "test_0085",
+   "image_id": "test_0085",
+   "category": "groceries",
+   "amount": 197450,
+   "submitted": "2026-11-15"
+  },
+  {
+   "claim_id": "C067",
+   "employee_id": "E011",
+   "receipt_id": "test_0093",
+   "image_id": "test_0093",
+   "category": "meals",
+   "amount": 17999,
+   "submitted": "2026-11-15"
+  },
+  {
+   "claim_id": "C068",
+   "employee_id": "E009",
+   "receipt_id": "test_0025",
+   "image_id": "test_0025_crop",
+   "category": "meals",
+   "amount": 43000,
+   "submitted": "2026-11-16"
+  },
+  {
+   "claim_id": "C069",
+   "employee_id": "E007",
+   "receipt_id": "test_0028",
+   "image_id": "test_0028",
+   "category": "meals",
+   "amount": 426195,
+   "submitted": "2026-11-16"
+  },
+  {
+   "claim_id": "C070",
+   "employee_id": "E004",
+   "receipt_id": "test_0077",
+   "image_id": "test_0077",
+   "category": "meals",
+   "amount": 17000,
+   "submitted": "2026-11-16"
+  },
+  {
+   "claim_id": "C071",
+   "employee_id": "E026",
+   "receipt_id": "test_0088",
+   "image_id": "test_0088",
+   "category": "meals",
+   "amount": 63500,
+   "submitted": "2026-11-19"
+  },
+  {
+   "claim_id": "C072",
+   "employee_id": "E024",
+   "receipt_id": "test_0042",
+   "image_id": "test_0042",
+   "category": "meals",
+   "amount": 16500,
+   "submitted": "2026-11-20"
+  },
+  {
+   "claim_id": "C073",
+   "employee_id": "E011",
+   "receipt_id": "test_0046",
+   "image_id": "test_0046",
+   "category": "meals",
+   "amount": 58000,
+   "submitted": "2026-11-21"
+  },
+  {
+   "claim_id": "C074",
+   "employee_id": "E004",
+   "receipt_id": "test_0077",
+   "image_id": "test_0077",
+   "category": "meals",
+   "amount": 17000,
+   "submitted": "2026-11-21"
+  },
+  {
+   "claim_id": "C075",
+   "employee_id": "E010",
+   "receipt_id": "test_0070",
+   "image_id": "test_0070",
+   "category": "meals",
+   "amount": 1565938,
+   "submitted": "2026-11-22"
+  },
+  {
+   "claim_id": "C076",
+   "employee_id": "E020",
+   "receipt_id": "test_0020",
+   "image_id": "test_0020",
+   "category": "meals",
+   "amount": 377859,
+   "submitted": "2026-11-23"
+  },
+  {
+   "claim_id": "C077",
+   "employee_id": "E007",
+   "receipt_id": "test_0061",
+   "image_id": "test_0061",
+   "category": "meals",
+   "amount": 24500,
+   "submitted": "2026-11-23"
+  },
+  {
+   "claim_id": "C078",
+   "employee_id": "E002",
+   "receipt_id": "test_0011",
+   "image_id": "test_0011",
+   "category": "meals",
+   "amount": 230000,
+   "submitted": "2026-11-24"
+  },
+  {
+   "claim_id": "C079",
+   "employee_id": "E018",
+   "receipt_id": "test_0044",
+   "image_id": "test_0044",
+   "category": "meals",
+   "amount": 30000,
+   "submitted": "2026-11-24"
+  },
+  {
+   "claim_id": "C080",
+   "employee_id": "E006",
+   "receipt_id": "test_0084",
+   "image_id": "test_0084",
+   "category": "meals",
+   "amount": 39600,
+   "submitted": "2026-11-27"
+  },
+  {
+   "claim_id": "C081",
+   "employee_id": "E023",
+   "receipt_id": "test_0074",
+   "image_id": "test_0074",
+   "category": "meals",
+   "amount": 330264,
+   "submitted": "2026-11-28"
+  },
+  {
+   "claim_id": "C082",
+   "employee_id": "E013",
+   "receipt_id": "test_0079",
+   "image_id": "test_0079",
+   "category": "meals",
+   "amount": 22000,
+   "submitted": "2026-11-28"
+  },
+  {
+   "claim_id": "C083",
+   "employee_id": "E010",
+   "receipt_id": "test_0049",
+   "image_id": "test_0049",
+   "category": "meals",
+   "amount": 23000,
+   "submitted": "2026-11-29"
+  },
+  {
+   "claim_id": "C084",
+   "employee_id": "E017",
+   "receipt_id": "test_0054",
+   "image_id": "test_0054",
+   "category": "meals",
+   "amount": 10000,
+   "submitted": "2026-11-29"
+  },
+  {
+   "claim_id": "C085",
+   "employee_id": "E016",
+   "receipt_id": "test_0023",
+   "image_id": "test_0023",
+   "category": "meals",
+   "amount": 63000,
+   "submitted": "2026-11-30"
+  },
+  {
+   "claim_id": "C086",
+   "employee_id": "E011",
+   "receipt_id": "test_0055",
+   "image_id": "test_0055",
+   "category": "meals",
+   "amount": 54000,
+   "submitted": "2026-11-30"
+  },
+  {
+   "claim_id": "C087",
+   "employee_id": "E024",
+   "receipt_id": "test_0040",
+   "image_id": "test_0040",
+   "category": "meals",
+   "amount": 68000,
+   "submitted": "2026-12-01"
+  },
+  {
+   "claim_id": "C088",
+   "employee_id": "E021",
+   "receipt_id": "test_0050",
+   "image_id": "test_0050",
+   "category": "meals",
+   "amount": 19500,
+   "submitted": "2026-12-01"
+  },
+  {
+   "claim_id": "C089",
+   "employee_id": "E008",
+   "receipt_id": "test_0068",
+   "image_id": "test_0068",
+   "category": "meals",
+   "amount": 20000,
+   "submitted": "2026-12-03"
+  },
+  {
+   "claim_id": "C090",
+   "employee_id": "E017",
+   "receipt_id": "test_0052",
+   "image_id": "test_0052",
+   "category": "meals",
+   "amount": 40000,
+   "submitted": "2026-12-04"
+  },
+  {
+   "claim_id": "C091",
+   "employee_id": "E023",
+   "receipt_id": "test_0026",
+   "image_id": "test_0026",
+   "category": "meals",
+   "amount": 138000,
+   "submitted": "2026-12-06"
+  },
+  {
+   "claim_id": "C092",
+   "employee_id": "E009",
+   "receipt_id": "test_0021",
+   "image_id": "test_0021",
+   "category": "meals",
+   "amount": 38000,
+   "submitted": "2026-12-07"
+  },
+  {
+   "claim_id": "C093",
+   "employee_id": "E021",
+   "receipt_id": "test_0051",
+   "image_id": "test_0051",
+   "category": "meals",
+   "amount": 334000,
+   "submitted": "2026-12-07"
+  },
+  {
+   "claim_id": "C094",
+   "employee_id": "E002",
+   "receipt_id": "test_0004",
+   "image_id": "test_0004",
+   "category": "meals",
+   "amount": 174600,
+   "submitted": "2026-12-08"
+  },
+  {
+   "claim_id": "C095",
+   "employee_id": "E025",
+   "receipt_id": "test_0033",
+   "image_id": "test_0033",
+   "category": "meals",
+   "amount": 148127,
+   "submitted": "2026-12-08"
+  },
+  {
+   "claim_id": "C096",
+   "employee_id": "E016",
+   "receipt_id": "test_0032",
+   "image_id": "test_0032",
+   "category": "meals",
+   "amount": 24000,
+   "submitted": "2026-12-10"
+  },
+  {
+   "claim_id": "C097",
+   "employee_id": "E019",
+   "receipt_id": "test_0053",
+   "image_id": "test_0053",
+   "category": "meals",
+   "amount": 1223585,
+   "submitted": "2026-12-11"
+  },
+  {
+   "claim_id": "C098",
+   "employee_id": "E014",
+   "receipt_id": "test_0015",
+   "image_id": "test_0015",
+   "category": "meals",
+   "amount": 63000,
+   "submitted": "2026-12-12"
+  },
+  {
+   "claim_id": "C099",
+   "employee_id": "E020",
+   "receipt_id": "test_0038",
+   "image_id": "test_0038",
+   "category": "meals",
+   "amount": 664329,
+   "submitted": "2026-12-12"
+  },
+  {
+   "claim_id": "C100",
+   "employee_id": "E013",
+   "receipt_id": "test_0047",
+   "image_id": "test_0047",
+   "category": "meals",
+   "amount": 63000,
+   "submitted": "2026-12-12"
+  },
+  {
+   "claim_id": "C101",
+   "employee_id": "E005",
+   "receipt_id": "test_0083",
+   "image_id": "test_0083",
+   "category": "meals",
+   "amount": 23000,
+   "submitted": "2026-12-12"
+  },
+  {
+   "claim_id": "C102",
+   "employee_id": "E017",
+   "receipt_id": "test_0080",
+   "image_id": "test_0080",
+   "category": "meals",
+   "amount": 25000,
+   "submitted": "2026-12-13"
+  },
+  {
+   "claim_id": "C103",
+   "employee_id": "E023",
+   "receipt_id": "test_0013",
+   "image_id": "test_0013",
+   "category": "meals",
+   "amount": 51300,
+   "submitted": "2026-12-14"
+  }
+ ],
+ "problems": {
+  "C001": [],
+  "C002": [],
+  "C003": [],
+  "C004": [],
+  "C005": [],
+  "C006": [],
+  "C007": [],
+  "C008": [
+   "typo",
+   "over_limit"
+  ],
+  "C009": [],
+  "C010": [],
+  "C011": [
+   "typo",
+   "over_limit"
+  ],
+  "C012": [
+   "typo",
+   "over_limit"
+  ],
+  "C013": [],
+  "C014": [
+   "amount_mismatch"
+  ],
+  "C015": [],
+  "C016": [],
+  "C017": [],
+  "C018": [],
+  "C019": [
+   "over_limit"
+  ],
+  "C020": [
+   "duplicate_cropped"
+  ],
+  "C021": [],
+  "C022": [
+   "amount_mismatch"
+  ],
+  "C023": [],
+  "C024": [
+   "duplicate"
+  ],
+  "C025": [],
+  "C026": [
+   "duplicate_cropped"
+  ],
+  "C027": [],
+  "C028": [
+   "non_reimbursable"
+  ],
+  "C029": [
+   "amount_mismatch"
+  ],
+  "C030": [],
+  "C031": [],
+  "C032": [],
+  "C033": [
+   "non_reimbursable"
+  ],
+  "C034": [
+   "duplicate"
+  ],
+  "C035": [],
+  "C036": [],
+  "C037": [],
+  "C038": [
+   "typo",
+   "over_limit"
+  ],
+  "C039": [],
+  "C040": [
+   "amount_mismatch"
+  ],
+  "C041": [],
+  "C042": [
+   "non_reimbursable"
+  ],
+  "C043": [],
+  "C044": [],
+  "C045": [
+   "non_reimbursable"
+  ],
+  "C046": [
+   "over_limit"
+  ],
+  "C047": [
+   "duplicate_cropped"
+  ],
+  "C048": [],
+  "C049": [],
+  "C050": [],
+  "C051": [
+   "over_limit"
+  ],
+  "C052": [],
+  "C053": [],
+  "C054": [],
+  "C055": [],
+  "C056": [],
+  "C057": [],
+  "C058": [
+   "over_limit"
+  ],
+  "C059": [
+   "duplicate"
+  ],
+  "C060": [
+   "over_limit"
+  ],
+  "C061": [
+   "non_reimbursable"
+  ],
+  "C062": [
+   "typo",
+   "over_limit"
+  ],
+  "C063": [
+   "non_reimbursable"
+  ],
+  "C064": [],
+  "C065": [
+   "over_limit"
+  ],
+  "C066": [],
+  "C067": [],
+  "C068": [
+   "duplicate_cropped"
+  ],
+  "C069": [
+   "over_limit"
+  ],
+  "C070": [],
+  "C071": [
+   "amount_mismatch"
+  ],
+  "C072": [],
+  "C073": [
+   "amount_mismatch"
+  ],
+  "C074": [
+   "duplicate"
+  ],
+  "C075": [
+   "over_limit"
+  ],
+  "C076": [
+   "over_limit"
+  ],
+  "C077": [
+   "non_reimbursable"
+  ],
+  "C078": [],
+  "C079": [],
+  "C080": [],
+  "C081": [
+   "over_limit"
+  ],
+  "C082": [
+   "non_reimbursable"
+  ],
+  "C083": [],
+  "C084": [],
+  "C085": [],
+  "C086": [],
+  "C087": [],
+  "C088": [],
+  "C089": [],
+  "C090": [],
+  "C091": [],
+  "C092": [],
+  "C093": [
+   "over_limit"
+  ],
+  "C094": [],
+  "C095": [],
+  "C096": [],
+  "C097": [
+   "typo",
+   "over_limit"
+  ],
+  "C098": [],
+  "C099": [
+   "over_limit"
+  ],
+  "C100": [
+   "non_reimbursable"
+  ],
+  "C101": [],
+  "C102": [],
+  "C103": []
+ },
+ "crops": {
+  "test_0025_crop": [
+   0.0347,
+   0.0263,
+   0.0203,
+   0.0337
+  ],
+  "test_0043_crop": [
+   0.0392,
+   0.0296,
+   0.0346,
+   0.0317
+  ],
+  "test_0058_crop": [
+   0.0326,
+   0.0284,
+   0.0222,
+   0.0268
+  ],
+  "test_0078_crop": [
+   0.0279,
+   0.0355,
+   0.0356,
+   0.0303
+  ]
+ }
+}

@@ -8,7 +8,7 @@ from pathlib import Path
 from . import cord, evaluation, report
 from .checks import run_checks
 from .claims import ClaimSet, check_claims, load_policy, make_claims
-from .images import image_hash
+from .images import photo_hashes
 from .results import Reading, load_rows, reading
 
 ROOT = Path(__file__).parents[2]
@@ -42,7 +42,7 @@ def evaluate(root: Path, split: str = "test") -> dict:
     rows = load_rows(root / f"results/{split}.jsonl", set(labels))
     readings = {receipt_id: reading(row) for receipt_id, row in rows.items()}
     perfect = {k: Reading(v.receipt, run_checks(v.receipt)) for k, v in labels.items()}
-    hashes = {claim.image_id: image_hash(images[claim.image_id].read_bytes()) for claim in made.claims}
+    hashes = {claim.image_id: photo_hashes(images[claim.image_id].read_bytes()) for claim in made.claims}
     decisions = check_claims(made.claims, readings, hashes, policy)
     perfect_decisions = check_claims(made.claims, perfect, hashes, policy)
 

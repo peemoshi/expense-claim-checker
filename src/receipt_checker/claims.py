@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict
 
 from .checks import Receipt, money
 from .cord import Label
-from .images import hash_distance
+from .images import photo_distance
 from .results import Reading
 
 SEED = 20261224
@@ -186,7 +186,7 @@ class Decision(BaseModel):
 
 
 def check_claims(
-    claims: list[Claim], readings: dict[str, Reading], hashes: dict[str, int], policy: Policy
+    claims: list[Claim], readings: dict[str, Reading], hashes: dict[str, tuple[int, ...]], policy: Policy
 ) -> dict[str, Decision]:
     """Approve or flag each claim from the model's reading and the photo. No labels are used."""
     decisions, earlier = {}, []
@@ -210,7 +210,7 @@ def check_claims(
 
         photo = hashes[claim.image_id]
         for other in earlier:
-            if hash_distance(photo, hashes[other.image_id]) <= policy.duplicate_hash_distance:
+            if photo_distance(photo, hashes[other.image_id]) <= policy.duplicate_hash_distance:
                 reasons["duplicate"] = f"Same photo as claim {other.claim_id}."
                 break
 
