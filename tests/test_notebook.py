@@ -18,6 +18,7 @@ from receipt_checker.results import ResultsError, load_rows, reading
 ROOT = Path(__file__).parents[1]
 NOTEBOOK = json.loads((ROOT / "notebooks/run_vlm_colab.ipynb").read_text())
 ANSWERS = json.loads((ROOT / "tests/fixtures/saved_answers.json").read_text())
+PROMPT = (ROOT / "prompts/v2_strict.txt").read_text(encoding="utf-8")
 IDS = [f"test_{i:04d}" for i in range(5)]
 
 DRIVER = """
@@ -44,7 +45,7 @@ def generate(messages):
 receipts = [(f"test_{i:04d}", lambda i=i: i) for i in range(5)]
 setup = {"split": "test", "model": "m", "model_revision": "r", "settings": {"a": 1}}
 try:
-    run(receipts, "prompt", generate, setup, Path("out.jsonl"))
+    run(receipts, Path("v2_strict.txt").read_text(encoding="utf-8"), generate, setup, Path("out.jsonl"))
 except KeyboardInterrupt:
     pass
 print("CALLS", calls)
@@ -59,6 +60,7 @@ def cell(tag: str) -> str:
 @pytest.fixture
 def colab(tmp_path):
     shutil.copy(ROOT / "src/receipt_checker/checks.py", tmp_path)
+    shutil.copy(ROOT / "prompts/v2_strict.txt", tmp_path)
     (tmp_path / "cell.py").write_text(cell("receipt-code"))
     (tmp_path / "answers.json").write_text(json.dumps(ANSWERS))
     (tmp_path / "driver.py").write_text(DRIVER)
@@ -90,7 +92,7 @@ def test_notebook_and_local_checks_agree_on_saved_answers(colab):
 def test_the_repo_can_read_the_notebooks_file(colab):
     folder, run = colab
     run()
-    rows = load_rows(folder / "out.jsonl", set(IDS))
+    rows = load_rows(folder / "out.jsonl", set(IDS), PROMPT)
     assert reading(rows["test_0001"], False).receipt.total == 59000
     assert reading(rows["test_0001"]).receipt.total == 54000
     assert reading(rows["test_0002"]).failed  # the retry was unreadable, so the first answer stays
@@ -120,15 +122,17 @@ def test_loading_refuses_changed_checks_gaps_and_repeats(colab):
     path = folder / "out.jsonl"
     lines = path.read_text().splitlines()
     with pytest.raises(ResultsError, match="1 receipts missing"):
-        load_rows(path, {*IDS, "test_0099"})
+        load_rows(path, {*IDS, "test_0099"}, PROMPT)
+    with pytest.raises(ResultsError, match="different prompt"):
+        load_rows(path, set(IDS), PROMPT + " ")
     path.write_text("\n".join([*lines, lines[0]]))
     with pytest.raises(ResultsError, match="more than once"):
-        load_rows(path, set(IDS))
+        load_rows(path, set(IDS), PROMPT)
     row = json.loads(lines[1])
     row["first"]["checks"][0]["passed"] = True
     path.write_text("\n".join([lines[0], json.dumps(row), *lines[2:]]))
     with pytest.raises(ResultsError, match="check results differ"):
-        load_rows(path, set(IDS))
+        load_rows(path, set(IDS), PROMPT)
 
 
 def test_notebook_has_no_check_code_of_its_own():

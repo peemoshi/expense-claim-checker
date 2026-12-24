@@ -1,5 +1,6 @@
 """Read the answers that came back from Colab."""
 
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -67,7 +68,7 @@ def verify(row: Row) -> None:
         raise ResultsError(f"{row.receipt_id}: Colab's retry message differs from this repo's.")
 
 
-def load_rows(path: Path, expected_ids: set[str]) -> dict[str, Row]:
+def load_rows(path: Path, expected_ids: set[str], prompt: str) -> dict[str, Row]:
     if not Path(path).exists():
         raise ResultsError(f"{path} is missing. RUN_COLAB.md explains how to make it.")
     rows = [Row.model_validate_json(line) for line in Path(path).read_text().splitlines() if line.strip()]
@@ -79,6 +80,8 @@ def load_rows(path: Path, expected_ids: set[str]) -> dict[str, Row]:
         raise ResultsError(f"{path}: {len(missing)} receipts missing {missing[:3]}, {len(extra)} unknown {extra[:3]}.")
     if len({row.setup() for row in rows}) > 1:
         raise ResultsError(f"{path} mixes different setups.")
+    if rows[0].prompt_hash != hashlib.sha256(prompt.encode()).hexdigest():
+        raise ResultsError(f"{path} was made with a different prompt than the one in this repo.")
     for row in rows:
         verify(row)
     return {row.receipt_id: row for row in sorted(rows, key=lambda row: row.receipt_id)}

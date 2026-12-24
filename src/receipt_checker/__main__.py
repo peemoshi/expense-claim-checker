@@ -39,7 +39,7 @@ def evaluate(root: Path, split: str = "test") -> dict:
     if made != make_claims(labels, policy):
         raise SystemExit("results/claims.json doesn't match the current policy or labels. Run `prepare` again.")
 
-    rows = load_rows(root / f"results/{split}.jsonl", set(labels))
+    rows = load_rows(root / f"results/{split}.jsonl", set(labels), (root / "prompts/v2_strict.txt").read_text(encoding="utf-8"))
     readings = {receipt_id: reading(row) for receipt_id, row in rows.items()}
     perfect = {k: Reading(v.receipt, run_checks(v.receipt)) for k, v in labels.items()}
     hashes = {claim.image_id: photo_hashes(images[claim.image_id].read_bytes()) for claim in made.claims}

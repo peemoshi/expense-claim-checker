@@ -178,7 +178,7 @@ The README holds the results tables. A plain HTML page shows the 5 worst extract
 | Colab disconnects | Resume from the last finished receipt |
 | One receipt fails on the GPU | Logged, skipped, tried again on the next start; three in a row stops the run |
 | Repeated or missing receipts in the results file | Evaluation stops with an error |
-| Stored checks differ from local checks | Evaluation stops with an error |
+| Prompt or stored checks differ from this repo's | Evaluation stops with an error |
 
 ## 14. Acceptance checks
 
