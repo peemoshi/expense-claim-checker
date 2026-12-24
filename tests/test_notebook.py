@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from receipt_checker import checks
-from receipt_checker.results import ResultsError, load_rows, reading
+from receipt_checker import checks, cord
+from receipt_checker.results import ResultsError, fresh_reading, load_rows, reading
 
 ROOT = Path(__file__).parents[1]
 NOTEBOOK = json.loads((ROOT / "notebooks/run_vlm_colab.ipynb").read_text())
@@ -28,27 +28,24 @@ exec(Path("cell.py").read_text())
 answers = json.loads(Path("answers.json").read_text())
 stop_after = int(sys.argv[1])
 calls = []
-def generate_for(index):
-    replies = iter(answers[index])
-    def generate(messages):
-        calls.append(len(messages))
-        return {"raw_text": next(replies), "seconds": 1.0, "truncated": False}
-    return generate
-current = {}
 def generate(messages):
     index = messages[0]["content"][0]["image"]
     if index >= stop_after:
         raise KeyboardInterrupt
-    if len(messages) == 1:
-        current["g"] = generate_for(index)
-    return current["g"](messages)
+    fresh = "An earlier reading" in messages[0]["content"][1]["text"]
+    kind = "old" if len(messages) == 3 else "fresh" if fresh else "first"
+    if fresh:
+        assert answers[index][0] not in str(messages)
+    calls.append(f"{index}{kind}")
+    text = answers[index][{"first": 0, "old": 1, "fresh": 2}[kind]]
+    return {"raw_text": text, "seconds": 1.0, "truncated": False}
 receipts = [(f"test_{i:04d}", lambda i=i: i) for i in range(5)]
 setup = {"split": "test", "model": "m", "model_revision": "r", "settings": {"a": 1}}
 try:
-    run(receipts, Path("v2_strict.txt").read_text(encoding="utf-8"), generate, setup, Path("out.jsonl"))
+    run(receipts, "v2_strict", Path("v2_strict.txt").read_text(encoding="utf-8"), generate, setup, Path("out.jsonl"))
 except KeyboardInterrupt:
     pass
-print("CALLS", calls)
+print("CALLS", *calls)
 """
 
 
@@ -85,8 +82,13 @@ def test_notebook_and_local_checks_agree_on_saved_answers(colab):
         assert (row["retry"] or {}).get("message") == message
         if message:
             assert row["retry"]["checks"] == [c.model_dump() for c in checks.check_answer(answers[1])]
+            assert row["fresh_retry"]["message"] == checks.fresh_note(checks.check_answer(answers[0]))
+            assert row["fresh_retry"]["checks"] == [c.model_dump() for c in checks.check_answer(answers[2])]
+        else:
+            assert row["fresh_retry"] is None
     assert [row["retry"] is not None for row in rows] == [False, True, True, False, False]
-    assert "CALLS [1, 1, 3, 1, 3, 1, 1]" in output  # never more than one retry
+    # never more than one retry of each kind
+    assert "CALLS 0first 1first 1fresh 1old 2first 2fresh 2old 3first 4first" in output
 
 
 def test_the_repo_can_read_the_notebooks_file(colab):
@@ -97,6 +99,9 @@ def test_the_repo_can_read_the_notebooks_file(colab):
     assert reading(rows["test_0001"]).receipt.total == 54000
     assert reading(rows["test_0002"]).failed  # the retry was unreadable, so the first answer stays
     assert reading(rows["test_0004"]).receipt is None
+    passed, failed_again = fresh_reading(rows["test_0001"]), fresh_reading(rows["test_0002"])
+    assert passed.receipt.total == 54000 and passed.seconds == 2
+    assert failed_again.failed and failed_again.receipt == reading(rows["test_0002"], False).receipt
 
 
 def test_interrupted_run_resumes_to_the_same_result(colab):
@@ -143,3 +148,24 @@ def test_notebook_has_no_check_code_of_its_own():
             source = "".join(line for line in c["source"] if not line.startswith("%"))
             names = {n.name for n in ast.walk(ast.parse(source)) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
             assert not names & ours
+
+
+def test_a_changed_fresh_message_is_refused(colab):
+    folder, run = colab
+    run()
+    path = folder / "out.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows[1]["fresh_retry"]["message"] += " The subtotal was 59,000."
+    path.write_text("\n".join(json.dumps(row) for row in rows))
+    with pytest.raises(ResultsError, match="fresh retry message differs"):
+        load_rows(path, set(IDS), PROMPT)
+
+
+def test_notebook_and_repo_use_the_same_new_receipts():
+    source = cell("data-code")
+    tree = ast.parse(source)
+    values = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and n.targets[0].id in ("FILES", "HOLDOUT_SKIPPED")}
+    assert values["FILES"] == cord.FILES
+    assert tuple(values["HOLDOUT_SKIPPED"]) == cord.HOLDOUT_SKIPPED
+    assert len(cord.HOLDOUT_ROWS) == 100

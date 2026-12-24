@@ -12,7 +12,12 @@ REVISION = "7f0115a4b758a71d6473b8d085751692da2fef98"
 FILES = {
     "validation": "data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet",
     "test": "data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+    "holdout": "data/train-00001-of-00004-7dbbe248962764c5.parquet",
 }
+# Round 2's new receipts: the first 100 rows of that train file that aren't near-copies of
+# a photo in validation, test, or an earlier row. HOLDOUT_SKIPPED lists the rows left out.
+HOLDOUT_SKIPPED: tuple[int, ...] = ()
+HOLDOUT_ROWS = tuple(row for row in range(100 + len(HOLDOUT_SKIPPED)) if row not in HOLDOUT_SKIPPED)
 
 _FIELDS = {
     "subtotal": ("sub_total", "subtotal_price"),
@@ -109,12 +114,16 @@ def unpack(parquet: Path, split: str, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     labels = {}
     row = 0
+    wanted = set(HOLDOUT_ROWS) if split == "holdout" else None
     for batch in pq.ParquetFile(parquet).iter_batches(batch_size=10):
         for record in batch.to_pylist():
-            receipt_id = f"{split}_{row:04d}"
-            (folder / f"{receipt_id}.png").write_bytes(record["image"]["bytes"])
-            labels[receipt_id] = json.loads(record["ground_truth"])["gt_parse"]
+            if wanted is None or row in wanted:
+                receipt_id = f"{split}_{row:04d}"
+                (folder / f"{receipt_id}.png").write_bytes(record["image"]["bytes"])
+                labels[receipt_id] = json.loads(record["ground_truth"])["gt_parse"]
             row += 1
+        if wanted and row > max(wanted):
+            break
     # Written last, so an interrupted unpack is started again.
     (folder / "labels.json").write_text(json.dumps(labels, ensure_ascii=False, indent=1))
 

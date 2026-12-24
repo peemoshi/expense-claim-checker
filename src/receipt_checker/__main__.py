@@ -1,11 +1,17 @@
-"""Commands: `prepare` before the Colab run, `evaluate` after it."""
+"""Commands.
+
+prepare   make the round 1 claims (before Colab)
+evaluate  round 1 results on the test split
+compare   round 2: compare both prompts and all retries on validation, and choose
+final     round 2: old setup against the chosen one on new receipts
+"""
 
 import argparse
 import csv
 import json
 from pathlib import Path
 
-from . import cord, evaluation, report
+from . import compare, cord, evaluation, report
 from .checks import run_checks
 from .claims import ClaimSet, check_claims, load_policy, make_claims
 from .images import photo_hashes
@@ -24,7 +30,7 @@ def prepare(root: Path, split: str = "test") -> None:
     for image_id, fractions in made.crops.items():
         source = images[image_id.removesuffix("_crop")]
         (crops / f"{image_id}.png").write_bytes(cord.crop_image(source.read_bytes(), fractions))
-    path = root / "results/claims.json"
+    path = root / ("results/claims.json" if split == "test" else f"results/claims_{split}.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(made.model_dump_json(indent=1) + "\n")
     print(f"{len(made.claims)} claims written to {path}")
@@ -69,10 +75,37 @@ def evaluate(root: Path, split: str = "test") -> dict:
     return result
 
 
+def compare_setups(root: Path) -> None:
+    chosen = compare.compare_on_validation(root, cord.read_labels(cord.split_folder("validation", root / "data")))
+    print((root / "results/comparison.md").read_text())
+    print(f"Saved results/choice.json: {compare.setup_name(chosen)}")
+
+
+def final(root: Path) -> None:
+    if not (root / "results/choice.json").exists():
+        raise SystemExit("Run `compare` first. The new receipts stay locked until a setup is chosen.")
+    prepare(root, "holdout")
+    folder = cord.split_folder("holdout", root / "data")
+    labels = cord.read_labels(folder)
+    images = cord.read_images(folder) | cord.read_images(root / "data/crops")
+    policy = load_policy(root / "config/policy.yaml")
+    made = make_claims(labels, policy)
+    hashes = {claim.image_id: photo_hashes(images[claim.image_id].read_bytes()) for claim in made.claims}
+    perfect = {k: Reading(v.receipt, run_checks(v.receipt)) for k, v in labels.items()}
+    perfect_decisions = check_claims(made.claims, perfect, hashes, policy)
+    compare.confirm_on_holdout(
+        root, labels, lambda readings: (made, check_claims(made.claims, readings, hashes, policy), perfect_decisions)
+    )
+    print((root / "results/final.md").read_text())
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="receipt_checker", description=__doc__)
-    parser.add_argument("command", choices=["prepare", "evaluate"])
-    {"prepare": prepare, "evaluate": evaluate}[parser.parse_args().command](ROOT)
+    commands = {"prepare": prepare, "evaluate": evaluate, "compare": compare_setups, "final": final}
+    parser = argparse.ArgumentParser(
+        prog="receipt_checker", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("command", choices=commands)
+    commands[parser.parse_args().command](ROOT)
 
 
 if __name__ == "__main__":
