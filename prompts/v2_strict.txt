@@ -1,0 +1,25 @@
+Read this receipt photo and return one JSON object, with no other text.
+
+Use exactly these keys:
+{
+  "line_items": [
+    {"name": string, "quantity": number or null, "unit_price": integer or null, "line_price": integer or null}
+  ],
+  "subtotal": integer or null,
+  "tax": integer or null,
+  "service_charge": integer or null,
+  "discount": integer or null,
+  "total": integer or null,
+  "cash_paid": integer or null,
+  "change": integer or null
+}
+
+Rules:
+1. Copy only what is printed. If a value is not printed or you cannot read it, use null. Never guess it and never calculate it from other numbers.
+2. This is an Indonesian receipt. A dot or comma followed by three digits separates thousands: "108,900" and "108.900" both mean 108900. A final ".00" or ",00" is decimals: "58000.00" means 58000.
+3. Write amounts as plain integers, without "Rp", dots or commas.
+4. "line_price" is the total for that line. "unit_price" is the price of one unit, and only if it is printed separately.
+5. List a paid add-on as its own line item. Leave out free options such as "Less Ice".
+6. If a discount is printed as an item line, keep it as a line item with a negative line_price.
+7. "discount" is a discount printed near the totals, written as a positive number.
+8. "cash_paid" is cash handed over. If the customer paid by card or e-wallet, use null.

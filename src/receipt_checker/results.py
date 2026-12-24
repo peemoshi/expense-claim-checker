@@ -1,0 +1,96 @@
+"""Read the answers that came back from Colab."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
+
+from .checks import TOTAL_CHECKS, CheckResult, Receipt, check_answer, parse_answer, retry_message
+
+
+class ResultsError(RuntimeError):
+    pass
+
+
+class Attempt(BaseModel):
+    raw_text: str
+    seconds: float
+    truncated: bool = False
+    checks: list[CheckResult]
+
+
+class Retry(Attempt):
+    message: str
+
+
+class Row(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    receipt_id: str
+    split: str
+    model: str
+    model_revision: str
+    prompt_version: str
+    prompt_hash: str
+    settings: dict
+    created_at: str
+    first: Attempt
+    retry: Retry | None
+
+    def setup(self) -> tuple:
+        return (self.split, self.model, self.model_revision, self.prompt_hash, str(self.settings))
+
+
+@dataclass(frozen=True)
+class Reading:
+    """The answer that counts for one receipt. A receipt of None means unreadable."""
+
+    receipt: Receipt | None
+    checks: list[CheckResult]
+    seconds: float = 0.0
+
+    @property
+    def failed(self) -> bool:
+        return any(not check.passed for check in self.checks)
+
+    @property
+    def total_checked(self) -> bool:
+        return any(check.check in TOTAL_CHECKS for check in self.checks)
+
+
+def verify(row: Row) -> None:
+    """Run the checks again here. A difference means Colab used other code."""
+    for attempt in filter(None, (row.first, row.retry)):
+        if check_answer(attempt.raw_text) != attempt.checks:
+            raise ResultsError(f"{row.receipt_id}: Colab's check results differ from this repo's.")
+    if retry_message(row.first.checks) != (row.retry.message if row.retry else None):
+        raise ResultsError(f"{row.receipt_id}: Colab's retry message differs from this repo's.")
+
+
+def load_rows(path: Path, expected_ids: set[str]) -> dict[str, Row]:
+    if not Path(path).exists():
+        raise ResultsError(f"{path} is missing. RUN_COLAB.md explains how to make it.")
+    rows = [Row.model_validate_json(line) for line in Path(path).read_text().splitlines() if line.strip()]
+    ids = [row.receipt_id for row in rows]
+    if len(set(ids)) != len(ids):
+        raise ResultsError(f"{path} has the same receipt more than once.")
+    if set(ids) != expected_ids:
+        missing, extra = sorted(expected_ids - set(ids)), sorted(set(ids) - expected_ids)
+        raise ResultsError(f"{path}: {len(missing)} receipts missing {missing[:3]}, {len(extra)} unknown {extra[:3]}.")
+    if len({row.setup() for row in rows}) > 1:
+        raise ResultsError(f"{path} mixes different setups.")
+    for row in rows:
+        verify(row)
+    return {row.receipt_id: row for row in sorted(rows, key=lambda row: row.receipt_id)}
+
+
+def reading(row: Row, self_correction: bool = True) -> Reading:
+    """The retry replaces the first answer, unless the retry is unreadable."""
+    first = Reading(parse_answer(row.first.raw_text), row.first.checks, row.first.seconds)
+    if not (self_correction and row.retry):
+        return first
+    seconds = row.first.seconds + row.retry.seconds
+    second = parse_answer(row.retry.raw_text)
+    if second is None:
+        return Reading(first.receipt, first.checks, seconds)
+    return Reading(second, row.retry.checks, seconds)

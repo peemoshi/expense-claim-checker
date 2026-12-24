@@ -1,6 +1,6 @@
 import pytest
 
-from receipt_checker.numbers import parse_amount, parse_quantity
+from receipt_checker.checks import parse_amount, parse_quantity
 
 
 @pytest.mark.parametrize(

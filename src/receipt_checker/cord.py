@@ -5,8 +5,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .numbers import parse_amount, parse_quantity
-from .schema import LineItem, Receipt
+from .checks import LineItem, Receipt, parse_amount, parse_quantity
 
 DATASET = "naver-clova-ix/cord-v2"
 REVISION = "7f0115a4b758a71d6473b8d085751692da2fef98"

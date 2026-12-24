@@ -4,10 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from receipt_checker.checks import run_checks, status_of
+from receipt_checker.checks import LineItem, Receipt, parse_answer, retry_message, run_checks
 from receipt_checker.cord import map_label
-from receipt_checker.correction import retry_message
-from receipt_checker.schema import LineItem, Receipt
 
 LABELS = json.loads((Path(__file__).parent / "fixtures/validation_labels.json").read_text())
 
@@ -60,14 +58,6 @@ def test_missing_values_mean_the_check_does_not_run():
     assert outcome(receipt(subtotal=20000)) == {}
 
 
-def test_statuses():
-    good, bad = receipt([5], total=5), receipt([5], total=50)
-    assert status_of(good, run_checks(good)) == "passed"
-    assert status_of(bad, run_checks(bad)) == "failed"
-    assert status_of(Receipt(), []) == "unchecked"
-    assert status_of(None, []) == "unreadable"
-
-
 def test_retry_message_uses_plain_words():
     message = retry_message(run_checks(receipt([54000], subtotal=59000)))
     assert "- The line items add up to 54,000 but you read the subtotal as 59,000." in message
@@ -82,12 +72,12 @@ def test_correct_labels_fail_exactly_the_receipts_in_the_spec():
     failed, not_run = [], []
     for receipt_id, gt in LABELS.items():
         r = map_label(gt).receipt
-        status = status_of(r, run_checks(r))
+        results = run_checks(r)
         number = int(receipt_id.split("_")[1])
-        if status == "failed":
-            failed.append(number)
-        elif status == "unchecked":
+        if not results:
             not_run.append(number)
+        elif not all(c.passed for c in results):
+            failed.append(number)
     assert failed == [8, 33, 55, 61, 77, 94, 95]
     assert not_run == []
 
@@ -106,3 +96,19 @@ def test_every_validation_line_number_is_read(key):
                 item = map_label({"menu": entry}).receipt.line_items[0]
                 field = {"cnt": "quantity", "unitprice": "unit_price", "price": "line_price"}[key]
                 assert getattr(item, field) is not None, entry
+
+
+def test_answer_parser():
+    assert parse_answer('```json\n{"total": 5000}\n```').total == 5000
+    assert parse_answer('{"total": 1} then {"total": 2}').total == 2
+    assert parse_answer('{"total": 108.900}').total == 108900  # not 108.9
+    assert parse_answer('{"total": "about 5"}').total is None
+    assert parse_answer('{"discount": "-500", "change": -20}').discount == 500
+
+
+@pytest.mark.parametrize("text", [
+    "", "Sorry, I cannot read this.", '{"weather": "sunny"}', '{"line_items": "none", "total": 5}',
+    '{"line_items": [{"name": "Tea", "line_price": 5000}, {"name": "Cof',  # cut off
+])
+def test_unreadable_answers(text):
+    assert parse_answer(text) is None

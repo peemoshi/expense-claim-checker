@@ -1,0 +1,13 @@
+# Company rules for expense claims. Amounts are in rupiah.
+limit_per_claim: 250000
+amount_tolerance: 2
+
+# Whole words or phrases, upper or lower case.
+non_reimbursable_items:
+  alcohol: [beer, bir, bintang, heineken, wine, vodka, whisky, soju, sake]
+  tobacco: [rokok, cigarette, marlboro, sampoerna]
+  carrier_bags: [plastic bag, plastik, paper bag, shopping bag, kantong]
+
+# Two photos count as the same when their image hashes differ by at most this many of 256 bits.
+# Set on validation images only.
+duplicate_hash_distance: 0
