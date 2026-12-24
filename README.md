@@ -24,7 +24,7 @@ I measured a first version, found its main mistake, changed the prompt, and comp
 
 "Fully right" is strict: every amount and every line item has to match the label.
 
-The demo page `docs/index.html` lets you pick a receipt and a claim, and shows the decision with its reasons.
+The [demo page](https://peemoshi.github.io/expense-claim-checker/) lets you pick a receipt and a claim, and shows the decision with its reasons.
 
 ## How it works
 
