@@ -1,0 +1,9 @@
+[
+  ["{\"line_items\": [{\"name\": \"Nasi Putih\", \"quantity\": 2, \"unit_price\": 7000, \"line_price\": 14000}], \"subtotal\": 14000, \"tax\": 1400, \"service_charge\": null, \"discount\": null, \"total\": 15400, \"cash_paid\": 20000, \"change\": 4600}"],
+  ["```json\n{\"line_items\": [{\"name\": \"Kopi\", \"quantity\": 1, \"unit_price\": null, \"line_price\": 54000}], \"subtotal\": 59000, \"tax\": null, \"total\": 59000}\n```",
+   "{\"line_items\": [{\"name\": \"Kopi\", \"quantity\": 1, \"unit_price\": null, \"line_price\": 54000}], \"subtotal\": 54000, \"tax\": null, \"total\": 54000}"],
+  ["{\"line_items\": [{\"name\": \"Teh \\\"Manis\\\"\", \"quantity\": 3, \"unit_price\": 5.000, \"line_price\": 51.000}], \"total\": 15.000, \"cash_paid\": 20.000, \"change\": 6.000}",
+   "I still read the same numbers."],
+  ["{\"line_items\": [{\"name\": \"Roti\", \"line_price\": 8000}], \"subtotal\": 7273, \"tax\": 727, \"total\": 8000}"],
+  ["{\"line_items\": [{\"name\": \"Mie Goreng\", \"line_price\": 25000}, {\"name\": \"Es"]
+]

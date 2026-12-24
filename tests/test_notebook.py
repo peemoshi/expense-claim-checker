@@ -1,0 +1,141 @@
+"""The notebook must give the same check results as this repo.
+
+The notebook's own cell runs in a separate process that has only checks.py, as on Colab.
+"""
+
+import ast
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from receipt_checker import checks
+from receipt_checker.results import ResultsError, load_rows, reading
+
+ROOT = Path(__file__).parents[1]
+NOTEBOOK = json.loads((ROOT / "notebooks/run_vlm_colab.ipynb").read_text())
+ANSWERS = json.loads((ROOT / "tests/fixtures/saved_answers.json").read_text())
+IDS = [f"test_{i:04d}" for i in range(5)]
+
+DRIVER = """
+import json, sys
+from pathlib import Path
+exec(Path("cell.py").read_text())
+answers = json.loads(Path("answers.json").read_text())
+stop_after = int(sys.argv[1])
+calls = []
+def generate_for(index):
+    replies = iter(answers[index])
+    def generate(messages):
+        calls.append(len(messages))
+        return {"raw_text": next(replies), "seconds": 1.0, "truncated": False}
+    return generate
+current = {}
+def generate(messages):
+    index = messages[0]["content"][0]["image"]
+    if index >= stop_after:
+        raise KeyboardInterrupt
+    if len(messages) == 1:
+        current["g"] = generate_for(index)
+    return current["g"](messages)
+receipts = [(f"test_{i:04d}", lambda i=i: i) for i in range(5)]
+setup = {"split": "test", "model": "m", "model_revision": "r", "settings": {"a": 1}}
+try:
+    run(receipts, "prompt", generate, setup, Path("out.jsonl"))
+except KeyboardInterrupt:
+    pass
+print("CALLS", calls)
+"""
+
+
+def cell(tag: str) -> str:
+    [found] = [c for c in NOTEBOOK["cells"] if tag in c["metadata"].get("tags", [])]
+    return "".join(found["source"])
+
+
+@pytest.fixture
+def colab(tmp_path):
+    shutil.copy(ROOT / "src/receipt_checker/checks.py", tmp_path)
+    (tmp_path / "cell.py").write_text(cell("receipt-code"))
+    (tmp_path / "answers.json").write_text(json.dumps(ANSWERS))
+    (tmp_path / "driver.py").write_text(DRIVER)
+
+    def run(stop_after=5):
+        done = subprocess.run([sys.executable, "driver.py", str(stop_after)], cwd=tmp_path, capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr
+        return done.stdout
+
+    return tmp_path, run
+
+
+def test_notebook_and_local_checks_agree_on_saved_answers(colab):
+    folder, run = colab
+    output = run()
+    rows = [json.loads(line) for line in (folder / "out.jsonl").read_text().splitlines()]
+    assert len(rows) == 5
+    for row, answers in zip(rows, ANSWERS, strict=True):
+        local = [c.model_dump() for c in checks.check_answer(answers[0])]
+        assert row["first"]["checks"] == local
+        message = checks.retry_message(checks.check_answer(answers[0]))
+        assert (row["retry"] or {}).get("message") == message
+        if message:
+            assert row["retry"]["checks"] == [c.model_dump() for c in checks.check_answer(answers[1])]
+    assert [row["retry"] is not None for row in rows] == [False, True, True, False, False]
+    assert "CALLS [1, 1, 3, 1, 3, 1, 1]" in output  # never more than one retry
+
+
+def test_the_repo_can_read_the_notebooks_file(colab):
+    folder, run = colab
+    run()
+    rows = load_rows(folder / "out.jsonl", set(IDS))
+    assert reading(rows["test_0001"], False).receipt.total == 59000
+    assert reading(rows["test_0001"]).receipt.total == 54000
+    assert reading(rows["test_0002"]).failed  # the retry was unreadable, so the first answer stays
+    assert reading(rows["test_0004"]).receipt is None
+
+
+def test_interrupted_run_resumes_to_the_same_result(colab):
+    folder, run = colab
+    run()
+    whole = (folder / "out.jsonl").read_text().splitlines()
+    (folder / "out.jsonl").unlink()
+    run(stop_after=3)
+    partial = (folder / "out.jsonl").read_bytes()
+    assert partial.count(b"\n") == 3
+    (folder / "out.jsonl").write_bytes(partial[:-15])  # the last line was only half written
+    assert "2 already done, 3 to do" in run()
+
+    def content(line):
+        return {k: v for k, v in json.loads(line).items() if k != "created_at"}
+
+    assert [content(x) for x in (folder / "out.jsonl").read_text().splitlines()] == [content(x) for x in whole]
+
+
+def test_loading_refuses_changed_checks_gaps_and_repeats(colab):
+    folder, run = colab
+    run()
+    path = folder / "out.jsonl"
+    lines = path.read_text().splitlines()
+    with pytest.raises(ResultsError, match="1 receipts missing"):
+        load_rows(path, {*IDS, "test_0099"})
+    path.write_text("\n".join([*lines, lines[0]]))
+    with pytest.raises(ResultsError, match="more than once"):
+        load_rows(path, set(IDS))
+    row = json.loads(lines[1])
+    row["first"]["checks"][0]["passed"] = True
+    path.write_text("\n".join([lines[0], json.dumps(row), *lines[2:]]))
+    with pytest.raises(ResultsError, match="check results differ"):
+        load_rows(path, set(IDS))
+
+
+def test_notebook_has_no_check_code_of_its_own():
+    ours = {n.name for n in ast.parse((ROOT / "src/receipt_checker/checks.py").read_text()).body
+            if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+    for c in NOTEBOOK["cells"]:
+        if c["cell_type"] == "code":
+            source = "".join(line for line in c["source"] if not line.startswith("%"))
+            names = {n.name for n in ast.walk(ast.parse(source)) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+            assert not names & ours
